@@ -1,0 +1,35 @@
+# scott-goodfire/logbook-autoresearch-and-micrograd (MIT). Validation hinge loss, lower is better.
+repo = "../repos/micrograd"
+files = ["train.py"]
+command = "../sandbox.sh {src} /src sh -c 'python prepare.py && python train.py'"
+metric = "val_loss"
+direction = "min"
+seeds = 10
+original_seed = 0
+seed_edits = [["train.py", 'random\.seed\(0\)', "random.seed({seed})"]]
+timeout = 3600
+
+[[version]]
+commit = "39e1b2c"
+score = 0.158278
+note = "baseline"
+
+[[version]]
+commit = "39ac840"
+score = 0.016394
+note = "mini-batch SGD (batch_size=32)"
+
+[[version]]
+commit = "5584abe"
+score = 0.014732
+note = "shrink MLP to [8,8,1] (105 params)"
+
+[[version]]
+commit = "267f98a"
+score = 0.010084
+note = "shrink MLP to [4,4,1] (37 params)"
+
+[[version]]
+commit = "7dc54ba"
+score = 0.010018
+note = "per-param gradient clipping at +/-1.0"

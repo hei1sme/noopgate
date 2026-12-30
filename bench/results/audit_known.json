@@ -1,0 +1,77 @@
+[
+ {
+  "seeds": 5,
+  "loops": 1969,
+  "verdicts": {
+   "no effect": {
+    "held up": 62,
+    "did not hold up": 251,
+    "not enough evidence": 5649
+   },
+   "helps": {
+    "held up": 622,
+    "did not hold up": 12,
+    "not enough evidence": 1451
+   },
+   "harms": {
+    "held up": 0,
+    "did not hold up": 21,
+    "not enough evidence": 151
+   }
+  },
+  "loops_with_a_wrong_held_up": 0.030980192991366177,
+  "claimed_gain": 2.320515768918156,
+  "measured_gain": 1.1550383190597489,
+  "true_gain": 1.1445948322177022
+ },
+ {
+  "seeds": 10,
+  "loops": 1949,
+  "verdicts": {
+   "no effect": {
+    "held up": 76,
+    "did not hold up": 475,
+    "not enough evidence": 5402
+   },
+   "helps": {
+    "held up": 1344,
+    "did not hold up": 9,
+    "not enough evidence": 690
+   },
+   "harms": {
+    "held up": 0,
+    "did not hold up": 40,
+    "not enough evidence": 92
+   }
+  },
+  "loops_with_a_wrong_held_up": 0.038994356080041044,
+  "claimed_gain": 2.2840638350287072,
+  "measured_gain": 1.1232226196039132,
+  "true_gain": 1.1296415966853104
+ },
+ {
+  "seeds": 20,
+  "loops": 1971,
+  "verdicts": {
+   "no effect": {
+    "held up": 81,
+    "did not hold up": 889,
+    "not enough evidence": 5069
+   },
+   "helps": {
+    "held up": 1631,
+    "did not hold up": 11,
+    "not enough evidence": 358
+   },
+   "harms": {
+    "held up": 0,
+    "did not hold up": 63,
+    "not enough evidence": 61
+   }
+  },
+  "loops_with_a_wrong_held_up": 0.040081177067478435,
+  "claimed_gain": 2.2629466859001948,
+  "measured_gain": 1.110650823814701,
+  "true_gain": 1.110867432281391
+ }
+]

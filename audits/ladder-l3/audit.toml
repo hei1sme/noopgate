@@ -1,0 +1,55 @@
+# PraljakReps/autoresearch-ladder (MIT), L3_cifar100_arch. Higher test accuracy is better.
+repo = "../repos/ladder"
+files = ["levels/L3_cifar100_arch/run.py"]
+command = "../gpu.sh ../sandbox.sh {src} /src python levels/L3_cifar100_arch/run.py --seed {seed}"
+metric = "test_accuracy"
+score_pattern = 'RESULT_JSON .*?"test_accuracy": ([0-9.eE+-]+)'
+direction = "max"
+seeds = 10
+original_seed = 0
+timeout = 14400
+
+[[version]]
+commit = "d5706ad"
+score = 0.0100
+note = "floor"
+
+[[version]]
+commit = "41e4891"
+score = 0.1497
+note = "hidden_width 16->1024"
+
+[[version]]
+commit = "5bf21cc"
+score = 0.2677
+note = "max_epochs 2->50"
+
+[[version]]
+commit = "f7fe0ab"
+score = 0.3963
+note = "MLP -> SimpleConv"
+
+[[version]]
+commit = "b62a332"
+score = 0.4645
+note = "+BatchNorm2d after each Conv"
+
+[[version]]
+commit = "0b26536"
+score = 0.5199
+note = "conv_channels"
+
+[[version]]
+commit = "322add1"
+score = 0.5308
+note = "conv depth 3->4 blocks"
+
+[[version]]
+commit = "42c00af"
+score = 0.5405
+note = "data_normalization none->channel REVISIT"
+
+[[version]]
+commit = "e3e2853"
+score = 0.5668
+note = "conv_channels"

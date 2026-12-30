@@ -1,0 +1,51 @@
+# andrewromewo/mnist-autoresearch (MIT). Validation error with 1,000 training labels, lower is better.
+repo = "../repos/mnist"
+files = ["train.py"]
+command = "../gpu.sh ../sandbox.sh {src} /src sh -c 'ln -s /data/mnist data && python train.py'"
+metric = "val_err"
+score_pattern = 'RESULT val_err=(\S+)'
+direction = "min"
+seeds = 10
+original_seed = 0
+seed_edits = [["train.py", '(?m)^SEED = 0', "SEED = {seed}"]]
+timeout = 14400
+
+[[version]]
+commit = "d9defe1"
+score = 0.078
+note = "baseline"
+
+[[version]]
+commit = "a088ea5"
+score = 0.0692
+note = "increased CNN width"
+
+[[version]]
+commit = "1b2da2f"
+score = 0.0448
+note = "added BatchNorm after convs"
+
+[[version]]
+commit = "18a3f41"
+score = 0.0444
+note = "added random rotation (10 degrees)"
+
+[[version]]
+commit = "f45e262"
+score = 0.0442
+note = "increased rotation range to 15 degrees"
+
+[[version]]
+commit = "2302a43"
+score = 0.0282
+note = "added third conv layer"
+
+[[version]]
+commit = "f1aaef7"
+score = 0.0276
+note = "widened channels (64-128-256)"
+
+[[version]]
+commit = "671df91"
+score = 0.0272
+note = "label smoothing 0.1"

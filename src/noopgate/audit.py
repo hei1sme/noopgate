@@ -4,6 +4,7 @@ The input is an audit.toml that names a git repository and its kept versions, ol
 runs with the same new seeds. Two neighbours are compared seed by seed, so the change is tested on top of
 the code it was really added to. The audited repository is only read.
 """
+import csv
 import hashlib
 import io
 import json
@@ -22,7 +23,7 @@ from scipy import special
 
 HELD, NOT_HELD, UNCLEAR = "held up", "did not hold up", "not enough evidence"
 DEFAULTS = {"direction": "max", "seeds": 10, "first_seed": 5000, "alpha": 0.05, "timeout": 3600, "workers": 1,
-            "seed_edits": [], "original_seed": None}
+            "seed_edits": [], "original_seed": None, "score_pattern": None}
 REQUIRED = {"repo", "files", "command", "metric", "version"}
 
 
@@ -74,7 +75,7 @@ def judge(changes, alpha=0.05):
     for c, b, s in zip(changes, better, small):
         mean, low, high = interval(c["gains"])
         out.append({**c, "verdict": HELD if b else NOT_HELD if s else UNCLEAR, "gain": mean, "low": low, "high": high,
-                    "p": paired_p(c["gains"]), "below_half_claim": s})
+                    "p": paired_p(c["gains"]), "below_half_claim": s, "seeds_better": sum(g > 0 for g in c["gains"])})
     return out
 
 
@@ -142,7 +143,8 @@ class Audit:
                 done = subprocess.run(parts, cwd=self.folder, capture_output=True, text=True, timeout=self.s["timeout"])
             except subprocess.TimeoutExpired:
                 return {"version": index, "seed": seed, "error": "timeout"}
-        found = re.findall(rf"^\s*{re.escape(self.s['metric'])}\s*[:=]\s*(\S+)", done.stdout, re.MULTILINE)
+        pattern = self.s["score_pattern"] or rf"^\s*{re.escape(self.s['metric'])}\s*[:=]\s*(\S+)"
+        found = re.findall(pattern, done.stdout, re.MULTILINE)
         try:
             score = float(found[-1])
         except (IndexError, ValueError):
@@ -208,15 +210,38 @@ class Audit:
 
 def describe(result):
     """The result as a Markdown table and two sentences."""
-    lines = ["| # | Kept change | Claimed gain | Gain on new seeds (95% interval) | Verdict |", "|---:|---|---:|---:|---|"]
+    lines = ["| # | Kept change | Claimed gain | Gain on new seeds (95% interval) | Seeds better | Verdict |",
+             "|---:|---|---:|---:|---:|---|"]
     for c in result["changes"]:
         note = c["note"].replace("|", "/")[:70]
         extra = ", but under half the claim" if c["verdict"] == HELD and c["below_half_claim"] else ""
         lines.append(f"| {c['change']} | {note} | {c['claimed']:+.4g} | {c['gain']:+.4g} ({c['low']:+.4g} to {c['high']:+.4g}) "
-                     f"| {c['verdict']}{extra} |")
+                     f"| {c['seeds_better']} of {len(c['gains'])} | {c['verdict']}{extra} |")
     count = {v: sum(c["verdict"] == v for c in result["changes"]) for v in (HELD, NOT_HELD, UNCLEAR)}
     t = result["total"]
     lines += ["", ", ".join(f"{n} {v}" for v, n in count.items()) + f"; {len(result['could_not_run'])} could not be run.",
               f"First to last version: {t['gain']:+.4g} on new seeds ({t['low']:+.4g} to {t['high']:+.4g})"
               + (f"; the loop's own scores say {t['claimed']:+.4g}." if t["claimed"] is not None else ".")]
     return "\n".join(lines)
+
+
+def draft(repo, log, score_column):
+    """Start an audit.toml from a loop's own log: a TSV or CSV file with a commit, a status and a score column."""
+    with open(Path(repo) / log, newline="") as f:
+        rows = list(csv.DictReader(f, delimiter="\t" if str(log).endswith("tsv") else ","))
+    if not rows or not {"commit", "status", score_column} <= rows[0].keys():
+        raise AuditError(f"{log} needs the columns commit, status and {score_column}")
+    versions, missing = [], []
+    for r in rows:
+        if r["status"].strip().lower() not in ("keep", "kept", "baseline"):
+            continue
+        found = subprocess.run(["git", "-C", str(repo), "cat-file", "-e", r["commit"].strip() + "^{commit}"], capture_output=True)
+        (missing if found.returncode else versions).append(r)
+    text = [f"repo = {json.dumps(str(repo))}", 'files = ["train.py"]          # the files the agent was allowed to change',
+            'command = "python {src}/train.py"', f"metric = {json.dumps(score_column)}", 'direction = "max"             # or "min"',
+            "seeds = 10", '# How to put a new seed into the code: file, pattern, replacement',
+            'seed_edits = [["train.py", "SEED = \\\\d+", "SEED = {seed}"]]']
+    for r in versions:
+        note = r.get("description") or r.get("note") or ""
+        text += ["", "[[version]]", f"commit = {json.dumps(r['commit'].strip())}", f"score = {float(r[score_column])}", f"note = {json.dumps(note, ensure_ascii=False)}"]
+    return "\n".join(text) + "\n", len(versions), [r["commit"] for r in missing]

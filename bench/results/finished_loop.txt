@@ -1,0 +1,19 @@
+commit	val_acc	status	description
+1c4f23f	0.925	keep	baseline
+-	0.9125	discard	no effect: draw one random number first
+-	0.925	discard	no effect: flip the sign of the first weights
+8697d82	0.9525	keep	more epochs (10 to 20)
+0538843	0.955	keep	no effect: read each shuffled order backwards
+-	0.95	discard	lower learning rate (0.4 to 0.3)
+-	0.935	discard	no effect: flip the sign of the last weights
+-	0.9375	discard	wider hidden layer (16 to 32)
+-	0.94	discard	no effect: draw two more random numbers first
+
+Wrote (temporary folder)/audit/audit.toml with 3 kept versions. Check files, command, direction and seed_edits before you run the audit.
+| # | Kept change | Claimed gain | Gain on new seeds (95% interval) | Verdict |
+|---:|---|---:|---:|---|
+| 1 | more epochs (10 to 20) | +0.0275 | +0.02962 (+0.02356 to +0.03569) | held up |
+| 2 | no effect: read each shuffled order backwards | +0.0025 | -0.0015 (-0.006874 to +0.003874) | not enough evidence |
+
+1 held up, 0 did not hold up, 1 not enough evidence; 0 could not be run.
+First to last version: +0.02812 on new seeds (+0.02044 to +0.03581); the loop's own scores say +0.03.

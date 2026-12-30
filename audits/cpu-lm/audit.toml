@@ -1,0 +1,39 @@
+# surya0901/autoresearch-cpu (MIT). Bits per byte on held-out text, lower is better.
+repo = "../repos/cpu"
+files = ["train.py"]
+command = """../sandbox.sh {src} /src sh -c 'mkdir -p $HOME/.cache && ln -s /data/autoresearch-cpu $HOME/.cache/ && python train.py'"""
+metric = "val_bpb"
+direction = "min"
+seeds = 10
+seed_edits = [["train.py", 'manual_seed\(42\)', "manual_seed({seed})"], ["prepare.py", 'seed=1337', "seed={seed}"]]
+timeout = 14400
+
+[[version]]
+commit = "20142e4"
+score = 2.979989
+note = "baseline"
+
+[[version]]
+commit = "21df6ea"
+score = 2.508240
+note = "batch size 32 -> 8 (4x more steps)"
+
+[[version]]
+commit = "35de6b4"
+score = 2.372800
+note = "learning rate 1e-3 -> 3e-3"
+
+[[version]]
+commit = "6f2374a"
+score = 2.333636
+note = "depth 4 -> 2 (2x more steps)"
+
+[[version]]
+commit = "58e3d6d"
+score = 2.275502
+note = "Muon for transformer matrices, AdamW for embeddings"
+
+[[version]]
+commit = "91cbbea"
+score = 2.244205
+note = "depth 2 -> 3 with Muon"

@@ -1,0 +1,40 @@
+# PraljakReps/autoresearch-ladder (MIT), L2_cifar100_mlp. Higher test accuracy is better.
+repo = "../repos/ladder"
+files = ["levels/L2_cifar100_mlp/run.py"]
+command = "../gpu.sh ../sandbox.sh {src} /src python levels/L2_cifar100_mlp/run.py --seed {seed}"
+metric = "test_accuracy"
+score_pattern = 'RESULT_JSON .*?"test_accuracy": ([0-9.eE+-]+)'
+direction = "max"
+seeds = 10
+original_seed = 0
+timeout = 14400
+
+[[version]]
+commit = "52dc980"
+score = 0.0100
+note = "floor"
+
+[[version]]
+commit = "ccffb75"
+score = 0.1486
+note = "hidden 16->256"
+
+[[version]]
+commit = "37f415a"
+score = 0.2065
+note = "max_epochs 2->50"
+
+[[version]]
+commit = "7678e6e"
+score = 0.2248
+note = "hidden 256->512"
+
+[[version]]
+commit = "f25da9e"
+score = 0.2289
+note = "hidden 512->1024"
+
+[[version]]
+commit = "5e8a55f"
+score = 0.2677
+note = "lr 1e-3->3e-4"

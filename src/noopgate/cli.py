@@ -1,7 +1,10 @@
 """Command line. Exit codes: 0 keep or confirmed, 1 discard or not confirmed, 2 could not decide."""
 import argparse
+import json
 import sys
+from pathlib import Path
 
+from .audit import Audit, AuditError, describe, draft
 from .log import LogError
 from .project import Project, ProjectError
 
@@ -11,6 +14,8 @@ STEPS = {
     "try": "test your edited files; keep them only if they beat the noise",
     "confirm": "open the sealed test, once, for the final code against the baseline",
     "log": "check the log and list every attempt",
+    "audit": "re-run the kept changes of a finished loop with new seeds (reads audit.toml)",
+    "draft": "write an audit.toml from a finished loop's results.tsv",
 }
 
 
@@ -23,10 +28,16 @@ def main(argv=None):
         if name == "try":
             sub.add_argument("--note", default="", help="what you changed and why")
             sub.add_argument("--restore", action="store_true", help="after a discard, put the incumbent's files back")
+        if name == "draft":
+            sub.add_argument("repo", help="the loop's git repository")
+            sub.add_argument("--log", default="results.tsv", help="its log, inside the repository (default: results.tsv)")
+            sub.add_argument("--score", required=True, help="name of the score column in that log")
     args = parser.parse_args(argv)
     try:
+        if args.step in ("audit", "draft"):  # these need no noopgate.toml
+            return globals()[f"_{args.step}"](args)
         return globals()[f"_{args.step}"](Project(args.folder), args)
-    except (ProjectError, LogError, ValueError) as error:
+    except (ProjectError, LogError, AuditError, ValueError) as error:
         print(f"noopgate: {error}", file=sys.stderr)
         return 2
 
@@ -84,6 +95,29 @@ def _log(project, args):
         print(f"Sealed test: {'confirmed' if s['sealed']['confirmed'] else 'not confirmed'}, {s['sealed']['gain']:+.4g}.")
     else:
         print("Sealed test: opened, but no result was saved." if s["sealed_opened"] else "Sealed test: not opened.")
+    return 0
+
+
+def _audit(args):
+    audit = Audit(args.folder)
+    audit.run()
+    result = audit.result()
+    (audit.folder / "audit.json").write_text(json.dumps(result, indent=1) + "\n")
+    text = describe(result)
+    (audit.folder / "AUDIT.md").write_text(text + "\n")
+    print(text)
+    return 0
+
+
+def _draft(args):
+    path = Path(args.folder) / "audit.toml"
+    if path.exists():
+        raise AuditError(f"{path} already exists")
+    text, found, missing = draft(Path(args.repo).resolve(), args.log, args.score)
+    path.write_text(text)
+    print(f"Wrote {path} with {found} kept versions. Check files, command, direction and seed_edits before you run the audit.")
+    if missing:
+        print(f"Left out, because git no longer has these commits: {', '.join(missing)}")
     return 0
 
 
