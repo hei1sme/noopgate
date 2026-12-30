@@ -56,8 +56,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(20261230)
     orders = [(args.task, n, rng.permutation(len(spec["edits"])).tolist()) for n in range(spec["loops"])]
     seeds = list(AUDIT_SEEDS) + (list(TRUTH_SEEDS) if args.task != "text" else [])
-    workers = 1 if args.task == "text" else args.workers
-    with get_context("spawn").Pool(workers) as pool:
+    with get_context("spawn").Pool(args.workers) as pool:
         loops = pool.map(loop_job, orders, chunksize=1)
         print(f"{len(loops)} loops done, {time.time() - started:.0f} s", flush=True)
         versions = [v for l in loops for v in l["kept"]]

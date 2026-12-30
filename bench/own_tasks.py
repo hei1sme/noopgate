@@ -4,7 +4,6 @@ Each task is a function score(settings, seed). Higher is always better. The seed
 the order of the data and any subsampling; the data split is fixed. "salt" only picks another stream of
 random numbers, so an edit that sets it has a true effect of exactly zero. Those are the planted controls.
 """
-import fcntl
 import os
 import sys
 import urllib.request
@@ -67,7 +66,8 @@ def score_text(settings, seed):
     import torch.nn.functional as F
     from torch import nn
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    torch.set_num_threads(1)
+    device = "cpu"  # tiny model: a few seconds on one core, and the result does not depend on a GPU
     s = settings
     if _text is None:
         path = CACHE / "tinyshakespeare.txt"
@@ -79,44 +79,42 @@ def score_text(settings, seed):
         codes = torch.tensor([letters.index(c) for c in raw], device=device)
         _text = codes[:-60_000], codes[-60_000:], len(letters)
     data, held, size = _text
-    with open(os.environ.get("GPU_LOCK", "/tmp/gpu.lock"), "a") as lock:  # one GPU job at a time, one run long
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        torch.manual_seed(rng_seed(s, seed))
-        block = s["context"]
+    torch.manual_seed(rng_seed(s, seed))
+    block = s["context"]
 
-        class Net(nn.Module):
-            def __init__(self):
-                super().__init__()
-                self.token, self.place = nn.Embedding(size, s["width"]), nn.Embedding(block, s["width"])
-                layer = lambda: nn.TransformerEncoderLayer(s["width"], s["heads"], 4 * s["width"], s["dropout"], s["activation"],
-                                                           batch_first=True, norm_first=True)
-                self.blocks = nn.ModuleList(layer() for _ in range(s["layers"]))
-                self.norm, self.out = nn.LayerNorm(s["width"]), nn.Linear(s["width"], size)
-                self.register_buffer("mask", nn.Transformer.generate_square_subsequent_mask(block))
+    class Net(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.token, self.place = nn.Embedding(size, s["width"]), nn.Embedding(block, s["width"])
+            layer = lambda: nn.TransformerEncoderLayer(s["width"], s["heads"], 4 * s["width"], s["dropout"], s["activation"],
+                                                       batch_first=True, norm_first=True)
+            self.blocks = nn.ModuleList(layer() for _ in range(s["layers"]))
+            self.norm, self.out = nn.LayerNorm(s["width"]), nn.Linear(s["width"], size)
+            self.register_buffer("mask", nn.Transformer.generate_square_subsequent_mask(block))
 
-            def forward(self, x):
-                h = self.token(x) + self.place.weight
-                for b in self.blocks:
-                    h = b(h, src_mask=self.mask, is_causal=True)
-                return self.out(self.norm(h))
+        def forward(self, x):
+            h = self.token(x) + self.place.weight
+            for b in self.blocks:
+                h = b(h, src_mask=self.mask, is_causal=True)
+            return self.out(self.norm(h))
 
-        net = Net().to(device)
-        optimizer = torch.optim.AdamW(net.parameters(), lr=s["learning_rate"], weight_decay=s["weight_decay"], betas=(s["beta1"], 0.99))
-        reach = torch.arange(block + 1, device=device)
-        for step in range(s["steps"]):
-            warm, left = min(1, (step + 1) / max(1, s["warmup"])), 1 - step / s["steps"]
-            for group in optimizer.param_groups:
-                group["lr"] = s["learning_rate"] * warm * (left if s["decay"] else 1)
-            cut = data[torch.randint(len(data) - block - 1, (s["batch"], 1), device=device) + reach]
-            loss = F.cross_entropy(net(cut[:, :-1]).flatten(0, 1), cut[:, 1:].flatten())
-            optimizer.zero_grad()
-            loss.backward()
-            optimizer.step()
-        net.eval()
-        with torch.no_grad():
-            cut = held[: (len(held) - 1) // block * block + 1]
-            x, y = cut[:-1].view(-1, block), cut[1:].view(-1, block)
-            return -float(F.cross_entropy(net(x).flatten(0, 1), y.flatten()))
+    net = Net().to(device)
+    optimizer = torch.optim.AdamW(net.parameters(), lr=s["learning_rate"], weight_decay=s["weight_decay"], betas=(s["beta1"], 0.99))
+    reach = torch.arange(block + 1, device=device)
+    for step in range(s["steps"]):
+        warm, left = min(1, (step + 1) / max(1, s["warmup"])), 1 - step / s["steps"]
+        for group in optimizer.param_groups:
+            group["lr"] = s["learning_rate"] * warm * (left if s["decay"] else 1)
+        cut = data[torch.randint(len(data) - block - 1, (s["batch"], 1), device=device) + reach]
+        loss = F.cross_entropy(net(cut[:, :-1]).flatten(0, 1), cut[:, 1:].flatten())
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+    net.eval()
+    with torch.no_grad():
+        cut = held[: (len(held) - 1) // block * block + 1]
+        x, y = cut[:-1].view(-1, block), cut[1:].view(-1, block)
+        return -float(F.cross_entropy(net(x).flatten(0, 1), y.flatten()))
 
 
 # ---- the edits: each changes one setting. Written before any loop ran. --------------------------------------

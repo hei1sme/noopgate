@@ -91,4 +91,8 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
 
 ## Changes after this plan was committed
 
-None.
+1. Before the first text loop: the text task trains on the CPU instead of the GPU, because the GPU was busy. The
+   model, the edits and the number of loops are unchanged.
+2. After the digits and table loops: all loops of a task share the start version and the 10 audit seeds, so their
+   measured gains are not independent. The planned intervals for the ratio (outcome 2) ignore this and are too
+   narrow. The report therefore leads with the 100 further seeds where they exist.
