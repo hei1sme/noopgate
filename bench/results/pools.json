@@ -1,0 +1,30 @@
+{
+  "runs_per_pool": 1500,
+  "edits": {
+    "momentum": {
+      "momentum": 0.2
+    },
+    "wider": {
+      "hidden": 32
+    },
+    "longer": {
+      "epochs": 20
+    },
+    "lower rate": {
+      "learning_rate": 0.3
+    },
+    "bigger batch": {
+      "batch": 100
+    }
+  },
+  "baseline": {
+    "hidden": 16,
+    "epochs": 10,
+    "batch": 80,
+    "learning_rate": 0.4,
+    "momentum": 0.0
+  },
+  "numpy": "2.6.0",
+  "workers": 5,
+  "wall_seconds": 1074
+}

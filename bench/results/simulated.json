@@ -1,0 +1,1798 @@
+{
+ "kind": "simulated",
+ "seed": 20261230,
+ "table": {
+  "0": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.49555,
+     "se": 0.003535393878339442
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.49555,
+     "se": 0.003535393878339442
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.5566007439529626,
+     "se": 0.0057877456691038725
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.04255,
+     "se": 0.0014272262872438975
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.04255,
+     "se": 0.0014272262872438975
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.08720306151694636,
+     "se": 0.003016075994476877
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.04615,
+     "se": 0.0014835797501314178
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.04615,
+     "se": 0.0014835797501314178
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.05631173749028119,
+     "se": 0.0018761981848970256
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0411,
+     "se": 0.001403759060522852
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0411,
+     "se": 0.001403759060522852
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 14.7345,
+     "se": 0.03530545974066898
+    },
+    "reported_gain": {
+     "mean": 0.047943045014929034,
+     "se": 0.001705155248170259
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.00785,
+     "se": 0.0006240343540222765
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.00785,
+     "se": 0.0006240343540222765
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 15.0325,
+     "se": 0.03535459216990062
+    },
+    "reported_gain": {
+     "mean": 0.010547186592872416,
+     "se": 0.0008685255414526815
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0008,
+     "se": 0.00019991998399359682
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0008,
+     "se": 0.00019991998399359682
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 15.0095,
+     "se": 0.035355275242882796
+    },
+    "reported_gain": {
+     "mean": 0.00120959667440571,
+     "se": 0.00031109000676938077
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   }
+  },
+  "0.25": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.5703,
+     "se": 0.0035004136184171152
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.7008184088206709,
+     "se": 0.0064591710019464964
+    },
+    "true_gain": {
+     "mean": 0.142575,
+     "se": 0.0008751034046042788
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.0746,
+     "se": 0.0018578864335583056
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.15748405980395785,
+     "se": 0.004060419943512686
+    },
+    "true_gain": {
+     "mean": 0.01865,
+     "se": 0.0004644716083895764
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.09095,
+     "se": 0.002033200647993208
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.1173288209603033,
+     "se": 0.0027159757349463926
+    },
+    "true_gain": {
+     "mean": 0.0227375,
+     "se": 0.000508300161998302
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.0967,
+     "se": 0.0020898458077092674
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 16.037,
+     "se": 0.03458658049012654
+    },
+    "reported_gain": {
+     "mean": 0.11671737812424869,
+     "se": 0.002631182816969139
+    },
+    "true_gain": {
+     "mean": 0.024175,
+     "se": 0.0005224614519273169
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.02355,
+     "se": 0.0010722732277735933
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 16.448,
+     "se": 0.03384028368675417
+    },
+    "reported_gain": {
+     "mean": 0.0330302827880195,
+     "se": 0.0015531552905589253
+    },
+    "true_gain": {
+     "mean": 0.0058875,
+     "se": 0.0002680683069433983
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.00245,
+     "se": 0.0003495709870684351
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 16.549,
+     "se": 0.03361591810437434
+    },
+    "reported_gain": {
+     "mean": 0.0037808955892503528,
+     "se": 0.0005501532263704052
+    },
+    "true_gain": {
+     "mean": 0.0006125,
+     "se": 8.739274676710877e-05
+    }
+   }
+  },
+  "0.5": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.63765,
+     "se": 0.003398915102646725
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.8473381522193231,
+     "se": 0.006952008276820415
+    },
+    "true_gain": {
+     "mean": 0.318825,
+     "se": 0.0016994575513233625
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.10385,
+     "se": 0.002157141366484821
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.2251567819925059,
+     "se": 0.004837315454262212
+    },
+    "true_gain": {
+     "mean": 0.051925,
+     "se": 0.0010785706832424104
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.16895,
+     "se": 0.0026495839060124136
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.2287315434933083,
+     "se": 0.0037435174537865388
+    },
+    "true_gain": {
+     "mean": 0.084475,
+     "se": 0.0013247919530062068
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.2148,
+     "se": 0.0029039710742361055
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 16.9345,
+     "se": 0.032601924598096965
+    },
+    "reported_gain": {
+     "mean": 0.2700697266382556,
+     "se": 0.0038400810362107345
+    },
+    "true_gain": {
+     "mean": 0.1074,
+     "se": 0.0014519855371180528
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.0682,
+     "se": 0.0017825369561386378
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 17.6375,
+     "se": 0.030036306156050557
+    },
+    "reported_gain": {
+     "mean": 0.09595374420498654,
+     "se": 0.002587504126685437
+    },
+    "true_gain": {
+     "mean": 0.0341,
+     "se": 0.0008912684780693189
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.00985,
+     "se": 0.0006983186056521765
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 17.871,
+     "se": 0.028945948766623684
+    },
+    "reported_gain": {
+     "mean": 0.015362379679660714,
+     "se": 0.0011095315279263701
+    },
+    "true_gain": {
+     "mean": 0.004925,
+     "se": 0.00034915930282608824
+    }
+   }
+  },
+  "1": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.76155,
+     "se": 0.0030132341221684052
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.2091174627513654,
+     "se": 0.008020545141138877
+    },
+    "true_gain": {
+     "mean": 0.76155,
+     "se": 0.0030132341221684052
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.204,
+     "se": 0.002849420993816112
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.47889791686496674,
+     "se": 0.006965581677473652
+    },
+    "true_gain": {
+     "mean": 0.204,
+     "se": 0.002849420993816112
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.406,
+     "se": 0.003472491900638503
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.6307647297798539,
+     "se": 0.0057089907585264775
+    },
+    "true_gain": {
+     "mean": 0.406,
+     "se": 0.003472491900638503
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.5919,
+     "se": 0.0034753013538396924
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 16.773,
+     "se": 0.03305788181357057
+    },
+    "reported_gain": {
+     "mean": 0.8422965110615185,
+     "se": 0.005422639782965009
+    },
+    "true_gain": {
+     "mean": 0.5919,
+     "se": 0.0034753013538396924
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.3059,
+     "se": 0.0032582601952575855
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 18.6385,
+     "se": 0.02425006984526017
+    },
+    "reported_gain": {
+     "mean": 0.47850307519410146,
+     "se": 0.005292126736186912
+    },
+    "true_gain": {
+     "mean": 0.3059,
+     "se": 0.0032582601952575855
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.08245,
+     "se": 0.0019448907102971107
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 19.3215,
+     "se": 0.017782909984026752
+    },
+    "reported_gain": {
+     "mean": 0.14382356687304607,
+     "se": 0.00346144482464335
+    },
+    "true_gain": {
+     "mean": 0.08245,
+     "se": 0.0019448907102971107
+    }
+   }
+  },
+  "1.5": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.856,
+     "se": 0.0024825793038692648
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.6040391663152862,
+     "se": 0.008774372528750882
+    },
+    "true_gain": {
+     "mean": 1.284,
+     "se": 0.0037238689558038948
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.3502,
+     "se": 0.003373128814617076
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.8783711114468961,
+     "se": 0.008897336083469818
+    },
+    "true_gain": {
+     "mean": 0.5253,
+     "se": 0.005059693221925615
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.68015,
+     "se": 0.0032980750256778575
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.2221820358307933,
+     "se": 0.006551971702700685
+    },
+    "true_gain": {
+     "mean": 1.020225,
+     "se": 0.004947112538516786
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.8947,
+     "se": 0.0021703906330428164
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 14.707,
+     "se": 0.03529458244546886
+    },
+    "reported_gain": {
+     "mean": 1.5233807942073552,
+     "se": 0.0048642703824567325
+    },
+    "true_gain": {
+     "mean": 1.34205,
+     "se": 0.003255585949564227
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.6811,
+     "se": 0.003295472576126222
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 17.7985,
+     "se": 0.02929880351652601
+    },
+    "reported_gain": {
+     "mean": 1.2342487462055132,
+     "se": 0.006482051666290174
+    },
+    "true_gain": {
+     "mean": 1.02165,
+     "se": 0.004943208864189334
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.3186,
+     "se": 0.003294647477348677
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 19.5575,
+     "se": 0.014541653533900432
+    },
+    "reported_gain": {
+     "mean": 0.6260705197288607,
+     "se": 0.006632870564041605
+    },
+    "true_gain": {
+     "mean": 0.4779,
+     "se": 0.004941971216023015
+    }
+   }
+  },
+  "2": {
+   "keep-if-better": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.92355,
+     "se": 0.0018789012414174415
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 2.0533654909277574,
+     "se": 0.009421823064431751
+    },
+    "true_gain": {
+     "mean": 1.8471,
+     "se": 0.003757802482834883
+    }
+   },
+   "2-SD margin": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.519,
+     "se": 0.0035329803282780955
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.4198621350747729,
+     "se": 0.010340330148372223
+    },
+    "true_gain": {
+     "mean": 1.038,
+     "se": 0.007065960656556191
+    }
+   },
+   "plain Welch": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.88135,
+     "se": 0.0022866151567327636
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.8795538186558756,
+     "se": 0.006077441349811005
+    },
+    "true_gain": {
+     "mean": 1.7627,
+     "se": 0.004573230313465527
+    }
+   },
+   "noopgate 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.98885,
+     "se": 0.000742484932507049
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 12.3475,
+     "se": 0.0299701883127217
+    },
+    "reported_gain": {
+     "mean": 2.067993881890328,
+     "se": 0.004055571582800145
+    },
+    "true_gain": {
+     "mean": 1.9777,
+     "se": 0.001484969865014098
+    }
+   },
+   "noopgate 1%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.9282,
+     "se": 0.0018254418643166915
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 15.843,
+     "se": 0.034849211612316286
+    },
+    "reported_gain": {
+     "mean": 2.001772423937611,
+     "se": 0.005178653140296738
+    },
+    "true_gain": {
+     "mean": 1.8564,
+     "se": 0.003650883728633383
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 20000,
+    "noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "good_kept": {
+     "mean": 0.6756,
+     "se": 0.0033103220387146626
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 19.0265,
+     "se": 0.020961032596224893
+    },
+    "reported_gain": {
+     "mean": 1.5200483669362472,
+     "se": 0.007831525637507825
+    },
+    "true_gain": {
+     "mean": 1.3512,
+     "se": 0.006620644077429325
+    }
+   }
+  },
+  "noop loop": {
+   "keep-if-better": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 3.4975,
+     "se": 0.0374899569885056
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.9795,
+     "se": 0.0031685761786644766
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 50.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 2.2114757040489823,
+     "se": 0.02418115832826676
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.0515,
+     "se": 0.004942051699446294
+    },
+    "false_claim": {
+     "mean": 0.0515,
+     "se": 0.004942051699446294
+    }
+   },
+   "2-SD margin": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.6805,
+     "se": 0.011606458331463567
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.6545,
+     "se": 0.010633196838204398
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 50.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 1.485636379247708,
+     "se": 0.025890737049095076
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.036,
+     "se": 0.004165573189850348
+    },
+    "false_claim": {
+     "mean": 0.036,
+     "se": 0.004165573189850348
+    }
+   },
+   "plain Welch": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.4585,
+     "se": 0.011984943679467166
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.4395,
+     "se": 0.011098192420389907
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 250.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 0.5245718917728601,
+     "se": 0.014116541855072228
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.0235,
+     "se": 0.0033873108803297047
+    },
+    "false_claim": {
+     "mean": 0.0235,
+     "se": 0.0033873108803297047
+    }
+   },
+   "noopgate 5%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 1.963,
+     "se": 0.030591101647374514
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.864,
+     "se": 0.007664985322882231
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 738.635,
+     "se": 0.795608815624864
+    },
+    "reported_gain": {
+     "mean": 2.299205602711833,
+     "se": 0.03738306103929955
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.0415,
+     "se": 0.004459694496263169
+    },
+    "false_claim": {
+     "mean": 0.0415,
+     "se": 0.004459694496263169
+    }
+   },
+   "noopgate 1%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.3965,
+     "se": 0.01386159713020112
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.3315,
+     "se": 0.010526341957204316
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 746.825,
+     "se": 0.7912551342645239
+    },
+    "reported_gain": {
+     "mean": 0.5372767240439222,
+     "se": 0.019267438189140944
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.0135,
+     "se": 0.0025804796065847916
+    },
+    "false_claim": {
+     "mean": 0.0135,
+     "se": 0.0025804796065847916
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.0245,
+     "se": 0.0035284380396997193
+    },
+    "good_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.024,
+     "se": 0.00342227994179319
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 749.95,
+     "se": 0.7822076131053356
+    },
+    "reported_gain": {
+     "mean": 0.03841799704639759,
+     "se": 0.005600867601750919
+    },
+    "true_gain": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "claimed": {
+     "mean": 0.0005,
+     "se": 0.0004998749843710925
+    },
+    "false_claim": {
+     "mean": 0.0005,
+     "se": 0.0004998749843710925
+    }
+   }
+  },
+  "mixed loop": {
+   "keep-if-better": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 3.698,
+     "se": 0.04369093727536638
+    },
+    "good_kept": {
+     "mean": 1.474,
+     "se": 0.02464065745876112
+    },
+    "harmful_kept": {
+     "mean": 0.1355,
+     "se": 0.007973071867229092
+    },
+    "any_noop_kept": {
+     "mean": 0.977,
+     "se": 0.0033519397369284566
+    },
+    "setup_runs": {
+     "mean": 1.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 50.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 3.8744662627135655,
+     "se": 0.03657545602608796
+    },
+    "true_gain": {
+     "mean": 1.78325,
+     "se": 0.030258423930370197
+    },
+    "claimed": {
+     "mean": 0.704,
+     "se": 0.010207448260951412
+    },
+    "false_claim": {
+     "mean": 0.0075,
+     "se": 0.0019292161620720473
+    }
+   },
+   "2-SD margin": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.473,
+     "se": 0.011816746591173054
+    },
+    "good_kept": {
+     "mean": 0.47,
+     "se": 0.012749509794497984
+    },
+    "harmful_kept": {
+     "mean": 0.0105,
+     "se": 0.002279226842593778
+    },
+    "any_noop_kept": {
+     "mean": 0.458,
+     "se": 0.011140825822173147
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 50.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 2.238822362234998,
+     "se": 0.029989780164997218
+    },
+    "true_gain": {
+     "mean": 0.69475,
+     "se": 0.020523735496980076
+    },
+    "claimed": {
+     "mean": 0.381,
+     "se": 0.010859074546203282
+    },
+    "false_claim": {
+     "mean": 0.018,
+     "se": 0.0029728773940409987
+    }
+   },
+   "plain Welch": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.379,
+     "se": 0.011944852447811986
+    },
+    "good_kept": {
+     "mean": 1.2465,
+     "se": 0.018272079109942576
+    },
+    "harmful_kept": {
+     "mean": 0.0025,
+     "se": 0.0011166355717063647
+    },
+    "any_noop_kept": {
+     "mean": 0.3545,
+     "se": 0.010696488909918058
+    },
+    "setup_runs": {
+     "mean": 5.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 250.0,
+     "se": 0.0
+    },
+    "reported_gain": {
+     "mean": 2.4591421295040896,
+     "se": 0.02735848306701026
+    },
+    "true_gain": {
+     "mean": 1.92925,
+     "se": 0.0248054372819751
+    },
+    "claimed": {
+     "mean": 0.7975,
+     "se": 0.008985926496472136
+    },
+    "false_claim": {
+     "mean": 0.004,
+     "se": 0.001411382301150188
+    }
+   },
+   "noopgate 5%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 1.5805,
+     "se": 0.027572810429841936
+    },
+    "good_kept": {
+     "mean": 2.5995,
+     "se": 0.020385040470894334
+    },
+    "harmful_kept": {
+     "mean": 0.009,
+     "se": 0.002226993488989135
+    },
+    "any_noop_kept": {
+     "mean": 0.7985,
+     "se": 0.008969329685099106
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 726.08,
+     "se": 0.763358893312927
+    },
+    "reported_gain": {
+     "mean": 6.150509266671595,
+     "se": 0.04706504950785538
+    },
+    "true_gain": {
+     "mean": 3.36425,
+     "se": 0.01777915826888323
+    },
+    "claimed": {
+     "mean": 0.997,
+     "se": 0.001222906374175874
+    },
+    "false_claim": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "noopgate 1%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.3245,
+     "se": 0.012653057930792857
+    },
+    "good_kept": {
+     "mean": 1.6635,
+     "se": 0.017425093256565372
+    },
+    "harmful_kept": {
+     "mean": 0.001,
+     "se": 0.0007067531393633848
+    },
+    "any_noop_kept": {
+     "mean": 0.28,
+     "se": 0.010039920318408906
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 741.135,
+     "se": 0.7506203351228894
+    },
+    "reported_gain": {
+     "mean": 3.5869708855098104,
+     "se": 0.03569073140010073
+    },
+    "true_gain": {
+     "mean": 2.528,
+     "se": 0.018913830918140303
+    },
+    "claimed": {
+     "mean": 0.957,
+     "se": 0.004536022486716752
+    },
+    "false_claim": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "noopgate loop 5%": {
+    "count": 2000,
+    "noop_kept": {
+     "mean": 0.022,
+     "se": 0.0032799390238234614
+    },
+    "good_kept": {
+     "mean": 0.853,
+     "se": 0.014113663592419935
+    },
+    "harmful_kept": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "any_noop_kept": {
+     "mean": 0.022,
+     "se": 0.0032799390238234614
+    },
+    "setup_runs": {
+     "mean": 10.0,
+     "se": 0.0
+    },
+    "runs": {
+     "mean": 748.725,
+     "se": 0.7322992472343657
+    },
+    "reported_gain": {
+     "mean": 1.855526008707886,
+     "se": 0.030253130643508878
+    },
+    "true_gain": {
+     "mean": 1.52,
+     "se": 0.022943953451835628
+    },
+    "claimed": {
+     "mean": 0.707,
+     "se": 0.010177204920802176
+    },
+    "false_claim": {
+     "mean": 0.0,
+     "se": 0.0
+    }
+   }
+  }
+ }
+}

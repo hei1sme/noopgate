@@ -19,7 +19,7 @@ EDITS = [
     ("lower the learning rate", '"learning_rate": 0.4', '"learning_rate": 0.3'),
     ("flip the sign of the first weights", "w1 = rng.normal(", "w1 = -rng.normal("),
     ("train for longer", '"epochs": 10', '"epochs": 20'),
-    ("rename a setting's comment", '"batch": 80,', '"batch": 80,  # images per step'),
+    ("add a comment", '"batch": 80,', '"batch": 80,  # images per step'),
     ("widen the hidden layer", '"hidden": 16', '"hidden": 32'),
 ]
 

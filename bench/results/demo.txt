@@ -1,0 +1,48 @@
+
+$ noopgate init
+Baseline saved. Next: noopgate measure
+
+$ noopgate measure
+Same code, 10 runs: mean 0.919, spread (SD) 0.0215
+The true SD is probably between 0.0148 and 0.0392.
+Two runs of identical code differed by up to 0.075.
+With 5 runs of each version, a true gain of about 0.0435 is found 80% of the time.
+With 10 runs of each version, a true gain of about 0.0285 is found 80% of the time.
+
+$ noopgate try --note reword a comment --restore
+DISCARD attempt 1: change -0.011, p = 0.931 (needed 0.025), 10 runs. Does not look better, so more runs are not worth it.
+Working files are back to the incumbent. The attempt is saved in .noopgate/attempts.
+
+$ noopgate try --note lower the learning rate --restore
+DISCARD attempt 2: change -0.016, p = 0.911 (needed 0.025), 10 runs. Does not look better, so more runs are not worth it.
+Working files are back to the incumbent. The attempt is saved in .noopgate/attempts.
+
+$ noopgate try --note flip the sign of the first weights --restore
+DISCARD attempt 3: change -0.0045, p = 0.666 (needed 0.025), 10 runs. Does not look better, so more runs are not worth it.
+Working files are back to the incumbent. The attempt is saved in .noopgate/attempts.
+
+$ noopgate try --note train for longer --restore
+KEEP attempt 4: change +0.0225, p = 0.000119 (needed 0.025), 20 runs. Better than the noise explains.
+
+$ noopgate try --note add a comment --restore
+DISCARD attempt 5: change +0.00825, p = 0.0396 (needed 0.025), 20 runs. Not shown to be better after all planned runs.
+Working files are back to the incumbent. The attempt is saved in .noopgate/attempts.
+
+$ noopgate try --note widen the hidden layer --restore
+DISCARD attempt 6: change +0.002, p = 0.262 (needed 0.025), 20 runs. Not shown to be better after all planned runs.
+Working files are back to the incumbent. The attempt is saved in .noopgate/attempts.
+
+$ noopgate confirm
+CONFIRMED: change on the sealed test +0.02931, p = 3.18e-06 (needed 0.05).
+The sealed test is now used up. Report this number, not the scores seen during the loop.
+
+$ noopgate log
+   1  discard    -0.011  p=0.931        reword a comment
+   2  discard    -0.016  p=0.911        lower the learning rate
+   3  discard    -0.0045  p=0.666       flip the sign of the first weights
+   4  keep       +0.0225  p=0.000119    train for longer
+   5  discard    +0.00825  p=0.0396     add a comment
+   6  discard    +0.002  p=0.262        widen the hidden layer
+Log is intact. 6 attempts, 1 kept, 0 unfinished, 120 runs.
+If no change helped, chance alone would keep up to about 0.3 of them.
+Sealed test: confirmed, +0.02931.
