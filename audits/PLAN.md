@@ -114,3 +114,7 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
    processor can change how many steps fit in. This hits neighbouring versions alike, because they run side by side.
 7. Before the ladder and MNIST audits: the time limit per run is 30 minutes instead of 15, because the largest level 3
    version needs more than 5 minutes on this laptop GPU (about 1.5 minutes on the author's A40). No run is cut short.
+8. After all public audits (30 and 31 December 2026): 368 runs, none failed, so the sentence "has not been run yet" in part 3
+   is out of date. Three things were added after seeing the results, and the report says so: the claimed step in SDs of the
+   seed noise, the split of the changes at one SD, and the autoresearch-cpu result without its first two seeds. Those
+   seeds hold eight runs that were slowed down by a GPU test of ours that ran at the same time. No run was repeated or left out of the tables.

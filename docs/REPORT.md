@@ -1,6 +1,6 @@
 # Do the improvements a research loop keeps survive a second look?
 
-*Technical report for noopgate 0.1.0. Built by `bench/report.py` from the files in `bench/results/`. The words
+*Technical report for noopgate 0.1.0. Built by `bench/report.py` from the files in `bench/results/` and `audits/`. The words
 are in `docs/report_text.md`; edit those, not this file.*
 
 ## Questions
@@ -12,7 +12,11 @@ are in `docs/report_text.md`; edit those, not this file.*
 
 ## Short answers
 
-1. It depends on how large the gains are next to the seed noise. In our own small loops, the share of kept changes that
+1. It depends on how large the gains are next to the seed noise.
+   **Five loops published by others:** of 29 kept changes, 22 held up on ten new seeds, 1 did not, and for 6 there was not
+   enough evidence. The gain of the whole loop did **not** shrink much in any of them: we measured 95% to 132% of the claim.
+   The changes without support were nearly all small ones.
+   **Our own small loops:** here the share of kept changes that
    **held up on ten new seeds was 27% (digits), 32% (table) and 76% (text)**. On digits and table the typical kept
    change claimed about a third of an SD, and with 100 further seeds the loops had really gained 63% and 53% of what
    they claimed. On text the typical change claimed 4.0 SD, and 96% of the gain was still there on the ten audit seeds. We had
@@ -21,10 +25,10 @@ are in `docs/report_text.md`; edit those, not this file.*
    level only lowered that to 1.67, for 15 times the training runs. A 1% level gave 0.30, and 5% shared by the
    whole loop gave 0.02, but that last rule missed most real gains.
 
-The loops behind answer 1 are **ours and scripted**. They are not a sample of published research loops. Five
-public loops are prepared for the same audit and have **not been run yet**.
+Five loops from four repositories say nothing about how often published loops hold up in general. They were the ones we could
+rerun, their authors keep careful logs, and all four repositories discuss noise. Our own loops are scripted, with small steps.
 
-![Verdicts for the changes that our loops kept](audit.png)
+![Verdicts for the changes that our own loops and five public loops kept](audit.png)
 
 ## Background
 
@@ -130,13 +134,106 @@ for them. Calling all of these changes fake would be wrong.
 | 3. a planted no-effect edit holds up in at most 3 of 48 loops | 1 | yes |
 | 4. not enough evidence is more common than did not hold up, in every task | 75 against 3 / 68 against 10 / 12 against 4 | yes |
 
-### Public loops: prepared, not run
+### Five public loops
 
 We listed 1,393 repositories with a permissive licence that mention autoresearch. Only 26 have a log in which at
 least 4 kept rows name a commit that still exists. The [plan](../audits/PLAN.md) gives the rule and the reason for every
-exclusion. Five loops from four repositories are ready in `audits/`. Three of the four authors had already warned
-about noise in their own results: a repeat of the same code moved the score, a gain was "almost certainly
-noise", and two kept edits turned out to do nothing in the code.
+exclusion. Four repositories were audited, all under the MIT licence, at fixed commits:
+[autoresearch-ladder](https://github.com/PraljakReps/autoresearch-ladder) (two loops on CIFAR-100 images),
+[autoresearch-cpu](https://github.com/surya0901/autoresearch-cpu) (a small language model),
+[logbook-autoresearch-and-micrograd](https://github.com/scott-goodfire/logbook-autoresearch-and-micrograd) (a tiny network on toy data) and
+[mnist-autoresearch](https://github.com/andrewromewo/mnist-autoresearch) (digits with 1,000 labels). We made 368 runs and none failed.
+The authors were not contacted and have not checked these results. One more eligible repository, lfiaschi/bayesian-autoresearcher,
+turned up late in the search and is not audited.
+
+| Loop | kept changes | held up | did not hold up | not enough evidence | failed runs | gain claimed by the loop | gain on 10 new seeds (95%) | share of the claim |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| autoresearch-ladder, level 2 | 5 | 5 | 0 | 0 | 0 | 0.258 test accuracy | 0.245 (0.241 to 0.249) | 95% |
+| autoresearch-ladder, level 3 | 8 | 7 | 0 | 1 | 0 | 0.557 test accuracy | 0.550 (0.545 to 0.555) | 99% |
+| autoresearch-cpu | 5 | 4 | 0 | 1 | 0 | 0.736 bits per byte | 0.970 (0.849 to 1.091) | 132% |
+| autoresearch-and-micrograd | 4 | 2 | 0 | 2 | 0 | 0.148 hinge loss | 0.172 (0.133 to 0.211) | 116% |
+| mnist-autoresearch | 7 | 4 | 1 | 2 | 0 | 0.051 error rate | 0.050 (0.046 to 0.053) | 98% |
+
+**The whole-loop gains hold on new seeds.** In no loop did the measured gain shrink by more than about 5%, unlike on
+our own digits and table tasks. The plan holds no prediction for these loops.
+
+**What the authors say about their own results:**
+
+- **mnist-autoresearch** notes that its two rotation edits were "a no-op on noise": the setting never reaches the
+  images. The audit saw no gain for either, without being told: one did not hold up, one lacks evidence. The
+  author credits label smoothing as a real gain; here only 2 of 10 seeds got better, which leaves it open.
+- **micrograd** calls its gradient clipping gain "almost certainly noise" and warns that the result depends strongly on
+  the seed. Both fit what we saw. The author trusts the shrinking from the first network to the smallest one, and calls the middle
+  size borderline. Here the middle size held up, and the last step added no clear gain: the smallest network failed to
+  train properly on one of our ten seeds, and on the other nine it scored about the same as the middle one.
+- **autoresearch-cpu** calls its last step, a third layer, "probably real, not certain", and says that results depend on
+  the machine. Here the step showed no gain. Our runs were probably slower (see below), and a deeper model needs more
+  time, so this does not show that the step was wrong on the author's machine.
+- **autoresearch-ladder** sets a noise threshold of 0.005 in its rules. Its one undecided change, normalizing the
+  images, claimed +0.0097 and gave +0.0023.
+
+**One lucky score can hide in a good chain.** In ladder level 3, wider layers claimed +0.0554 and gave +0.0316 here, and the
+next step claimed +0.0109 and gave +0.0403. Both held up, and together they give slightly more than was claimed. A lucky score
+in the middle would explain this, but so might a difference between the machines. "Held up" means above zero, not that the claimed size is right.
+
+**Large claims held, small ones often did not.** Of the 18 changes that claimed at least one SD of the seed noise, 17 held up;
+of the 11 that claimed less, 5 did. We added this split after seeing the results, so it is a description and not a test.
+
+Every kept change:
+
+| Kept change | claimed gain | claim in SDs of the seed noise | gain on 10 new seeds (95%) | seeds better | verdict |
+|---|---:|---:|---:|---:|---:|
+| autoresearch-ladder, level 2: hidden 16->256 | +0.1386 | 29.8 | +0.1231 (+0.1190 to +0.1272) | 10 of 10 | held up |
+| autoresearch-ladder, level 2: max_epochs 2->50 | +0.0579 | 13.2 | +0.0738 (+0.0692 to +0.0784) | 10 of 10 | held up |
+| autoresearch-ladder, level 2: hidden 256->512 | +0.0183 | 3.6 | +0.0136 (+0.0084 to +0.0189) | 10 of 10 | held up |
+| autoresearch-ladder, level 2: hidden 512->1024 | +0.0041 | 0.9 | +0.0072 (+0.0016 to +0.0127) | 8 of 10 | held up |
+| autoresearch-ladder, level 2: lr 1e-3->3e-4 | +0.0388 | 9.9 | +0.0269 (+0.0221 to +0.0317) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: hidden_width 16->1024 | +0.1397 | 22.4 | +0.1271 (+0.1226 to +0.1316) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: max_epochs 2->50 | +0.1180 | 24.2 | +0.1164 (+0.1121 to +0.1207) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: MLP -> SimpleConv | +0.1286 | 29.0 | +0.1278 (+0.1246 to +0.1311) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: +BatchNorm2d after each Conv | +0.0682 | 16.6 | +0.0778 (+0.0743 to +0.0813) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: wider conv layers | +0.0554 | 8.1 | +0.0316 (+0.0255 to +0.0376) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: conv depth 3->4 blocks | +0.0109 | 1.5 | +0.0403 (+0.0327 to +0.0479) | 10 of 10 | held up |
+| autoresearch-ladder, level 3: data_normalization none->channel | +0.0097 | 2.4 | +0.0023 (-0.0016 to +0.0062) | 6 of 10 | not enough evidence |
+| autoresearch-ladder, level 3: wider conv layers | +0.0263 | 7.5 | +0.0269 (+0.0225 to +0.0313) | 10 of 10 | held up |
+| autoresearch-cpu: batch size 32 -> 8 (4x more steps) | +0.4717 | 2.8 | +0.5512 (+0.4923 to +0.6100) | 10 of 10 | held up |
+| autoresearch-cpu: learning rate 1e-3 -> 3e-3 | +0.1354 | 1.3 | +0.2701 (+0.1865 to +0.3536) | 10 of 10 | held up |
+| autoresearch-cpu: depth 4 -> 2 (2x more steps) | +0.0392 | 0.5 | +0.0609 (+0.0427 to +0.0790) | 10 of 10 | held up |
+| autoresearch-cpu: Muon for transformer matrices, AdamW for embeddings | +0.0581 | 1.0 | +0.0971 (+0.0766 to +0.1176) | 10 of 10 | held up |
+| autoresearch-cpu: depth 2 -> 3 with Muon | +0.0313 | 0.5 | -0.0090 (-0.0296 to +0.0116) | 4 of 10 | not enough evidence |
+| autoresearch-and-micrograd: mini-batch SGD (batch_size=32) | +0.1419 | 3.9 | +0.1514 (+0.1236 to +0.1791) | 10 of 10 | held up |
+| autoresearch-and-micrograd: shrink MLP to [8,8,1] (105 params) | +0.0017 | 0.1 | +0.0408 (+0.0069 to +0.0746) | 9 of 10 | held up |
+| autoresearch-and-micrograd: shrink MLP to [4,4,1] (37 params) | +0.0046 | 0.1 | -0.0205 (-0.0628 to +0.0218) | 4 of 10 | not enough evidence |
+| autoresearch-and-micrograd: per-param gradient clipping at +/-1.0 | +0.0001 | 0.0 | +0.0001 (-0.0031 to +0.0033) | 4 of 10 | not enough evidence |
+| mnist-autoresearch: increased CNN width | +0.0088 | 2.6 | +0.0084 (+0.0046 to +0.0122) | 10 of 10 | held up |
+| mnist-autoresearch: added BatchNorm after convs | +0.0244 | 10.1 | +0.0225 (+0.0200 to +0.0251) | 10 of 10 | held up |
+| mnist-autoresearch: added random rotation (10 degrees) | +0.0004 | 0.4 | -0.0001 (-0.0004 to +0.0002) | 3 of 10 | not enough evidence |
+| mnist-autoresearch: increased rotation range to 15 degrees | +0.0002 | 0.2 | -0.0001 (-0.0002 to +0.0000) | 1 of 10 | did not hold up |
+| mnist-autoresearch: added third conv layer | +0.0160 | 15.2 | +0.0181 (+0.0171 to +0.0190) | 10 of 10 | held up |
+| mnist-autoresearch: widened channels (64-128-256) | +0.0006 | 0.6 | +0.0020 (+0.0013 to +0.0027) | 10 of 10 | held up |
+| mnist-autoresearch: label smoothing 0.1 | +0.0004 | 0.3 | -0.0012 (-0.0025 to +0.0001) | 2 of 10 | not enough evidence |
+
+**The machines were different.** Each audit compares versions on the same machine, but the claims come from others:
+
+| Loop | author's machine | ours | what limits a run |
+|---|---|---|---|
+| autoresearch-ladder | NVIDIA A40 | RTX 4060 Laptop, 8 GB | up to 50 epochs |
+| autoresearch-cpu | 2-core cloud machine | Core Ultra 7 155H, four runs at a time | 120 seconds |
+| autoresearch-and-micrograd | not stated, CPU | Core Ultra 7 155H, four runs at a time | 30 seconds |
+| mnist-autoresearch | DGX Spark (GB10) | RTX 4060 Laptop, 8 GB | 30 seconds |
+
+With a time limit, a slower machine trains for fewer steps. For autoresearch-cpu this matters: the first version
+scores 3.27 bits per byte here and 2.98 in the author's log (lower is better). So our runs probably did fewer steps.
+Starting from a worse score leaves more room to improve, so its 132% is no sign that the author claimed too little.
+
+**A mistake of ours:** a GPU test was still running when the autoresearch-cpu audit began, and its first eight runs have clearly
+worse scores. They belong to the first two seeds. Without those seeds the five verdicts are the same, and the
+whole gain is 0.90 (0.88 to 0.92) instead of 0.97. The table keeps all ten seeds, as planned.
+The level 2 audit ran on the GPU during the rest of this audit, which may have cost it a little time too.
+
+**Reading limits.** The two ladder loops overlap: level 3 passes through the exact end version of level 2, so
+they are not two independent loops. The ladder loops also choose by test accuracy, so new seeds cannot show whether they
+fitted the test images. Every loop starts from a simple first version, where large gains are easy to find.
 
 ## Part 2: deciding during the loop
 
@@ -280,8 +377,8 @@ All held. Most of them follow from the design of the tests, so this is a check o
   The 100 seeds are the better number.
 - **The first public screen looked empty.** We cloned too fast, GitHub refused, and the script counted refusals as
   "no log". It was rerun slowly, and failures are now counted as failures.
-- **The public audits have not been run.** Their code was read at every audited version and only
-  trains models. The sandbox has only been tried with a test file of our own, `audits/check_sandbox.py`.
+- **We disturbed one of our own audits.** A GPU test overlapped with the start of the autoresearch-cpu audit and slowed its first
+  eight runs. The result without them is given above.
 
 ## Limits
 
@@ -289,6 +386,8 @@ All held. Most of them follow from the design of the tests, so this is a check o
 - Small models, small data, CPU training. Large models add noise from GPUs that is not covered.
 - Our loops are scripted. A real agent reacts to results and proposes other edits.
 - An audit reruns the code on our hardware. Loops with a time budget do a different number of steps here.
+- Five public loops is a small and special group. Only loops with a clean log, a seed, public data and short runs could
+  be audited, and the shares above should not be used for other loops.
 - New seeds test the training luck. They do not test whether the loop overfitted its validation set.
 - The t-tests are approximate when a few runs collapse. The number of seeds that improved is shown for that reason.
 - The mix of helpful, harmful and no-effect edits is an assumption. Other mixes give other shares.
@@ -305,4 +404,13 @@ python bench/own_loops.py text        # needs PyTorch
 python bench/own_analysis.py && python bench/report.py
 ```
 
-The saved files in `bench/results/` are enough to rebuild this report without training again.
+The public loops run other people's code, so read `audits/fetch.sh` and `audits/sandbox.sh` first. They need Linux and a
+Python environment with PyTorch and torchvision. An audit skips runs that are already saved, so delete its `runs.jsonl` to run it again:
+
+```bash
+export AUDIT_ENV=/path/to/environment AUDIT_DATA=$PWD/audits/data
+bash audits/fetch.sh                  # fixed commits and the data sets
+noopgate -C audits/micrograd audit    # also cpu-lm, ladder-l2, ladder-l3 and mnist
+```
+
+The saved files in `bench/results/` and `audits/` are enough to rebuild this report without training again.

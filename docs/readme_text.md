@@ -10,11 +10,14 @@ checks this at two moments:
   with new seeds, and says for each one: held up, did not hold up, or not enough evidence;
 - **during the loop:** `noopgate try` keeps an edit only if repeated runs beat the noise.
 
-![Verdicts for the changes that our loops kept](docs/audit.png)
+![Verdicts for the changes that our own loops and five public loops kept](docs/audit.png)
 
 ## Results in short
 
-- **Audit.** We ran {own_loops} small loops of our own on three tasks. The share of kept changes that held up on ten new seeds
+- **Five loops published by others.** Of {pub_n} kept changes, {pub_held} held up on ten new seeds, {pub_not} did not, and {pub_unclear} lack evidence. The gain of
+  the whole loop held in all five ({pub_low} to {pub_high} of the claim, on different hardware). Nearly all changes without support
+  claimed less than the seed noise, and the authors had already questioned four of these seven.
+- **Our own loops.** We ran {own_loops} small loops of our own on three tasks. The share of kept changes that held up on ten new seeds
   was {digits_held}, {table_held} and {text_held}. Where the kept steps were smaller than the seed noise, the loops had really gained only {digits_true_ratio}
   and {table_true_ratio} of what they claimed. Where the steps were large, almost all of the gain was real.
 - **Is the audit right?** On {known_loops} loops with a known truth, the loops claimed {known_claimed} SD of gain, the truth was {known_true} and the
@@ -22,9 +25,8 @@ checks this at two moments:
 - **Gate.** In 50 edits that do nothing, keep-if-better kept {t_naive_keeps}. Testing every edit at the 1% level kept {t_gate1_keeps}, for {t_gate1_times}
   times the training runs.
 
-The loops are ours and scripted, on small CPU tasks. They show how the method behaves, **not how often published
-loops fail**. Five public loops are prepared for an audit and have not been run yet. All tables, failures and
-limits: **[technical report](docs/REPORT.md)**.
+Five loops from four careful authors do **not** show how often published loops hold up, and our own loops are scripted, on small CPU
+tasks. All tables, failures and limits: **[technical report](docs/REPORT.md)**.
 
 ## Quick start
 
@@ -121,7 +123,7 @@ A loop with 35 no-effect edits, three real improvements and two harmful edits:
 
 ## Limits
 
-- Everything was measured on small CPU tasks. Your numbers will differ.
+- Everything was measured on small models, on a laptop. Your numbers will differ.
 - New seeds test training luck. They do not test whether a loop overfitted its validation data.
 - `{seed}` must really control the randomness, and runs must not share state such as caches.
 - The sealed test is a rule and a record, not a lock. An agent with shell access can read the test data.
@@ -145,7 +147,7 @@ noopgate is not the first of its kind. None of these tools was run or compared h
 ```bash
 pip install -e ".[bench,test]"
 pytest
-python bench/report.py      # rebuilds this README, the report and the figures from bench/results/
+python bench/report.py      # rebuilds this README, the report and the figures from the saved results
 ```
 
 This README is generated from `docs/readme_text.md`.

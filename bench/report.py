@@ -1,5 +1,5 @@
-"""Build docs/REPORT.md and its figure from the saved result files. No number is typed by hand:
-`docs/report_text.md` holds the words, and every {name} in it is filled in here."""
+"""Build docs/REPORT.md, README.md and the figures from the saved result files. The two text files in
+`docs/` hold the words, and every {name} in them is filled in here with a measured number."""
 import json
 import re
 from pathlib import Path
@@ -8,7 +8,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
+from noopgate.audit import interval, judge
 from noopgate.stats import detectable_gain
 
 HERE = Path(__file__).resolve().parent
@@ -148,32 +150,78 @@ PUBLIC = [("ladder-l2", "autoresearch-ladder, level 2", "test accuracy"), ("ladd
           ("mnist", "mnist-autoresearch", "error rate")]
 
 
+def seed_noise(folder):
+    """SD of the score between the new seeds, for every version of a public loop."""
+    scores = {}
+    for line in (ROOT / "audits" / folder / "runs.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if r["seed"] >= 5000:  # leave out the author's own seed
+            scores.setdefault(r["version"], []).append(r["score"])
+    return [float(np.std(scores[v], ddof=1)) for v in sorted(scores)]
+
+
 def public_results():
+    """The saved audits. `step` is the claimed gain in SDs of the seed noise, averaged over the two versions compared."""
     out = {}
     for folder, name, unit in PUBLIC:
-        path = ROOT / "audits" / folder / "audit.json"
-        if path.exists():
-            out[folder] = json.loads(path.read_text()) | {"name": name, "unit": unit}
+        r = json.loads((ROOT / "audits" / folder / "audit.json").read_text()) | {"name": name, "unit": unit}
+        sd = seed_noise(folder)
+        for c in r["changes"]:
+            c["step"] = c["claimed"] / ((sd[c["change"] - 1] ** 2 + sd[c["change"]] ** 2) / 2) ** 0.5
+        out[folder] = r
     return out
+
+
+def count(changes, verdict):
+    return sum(c["verdict"] == verdict for c in changes)
 
 
 def public_table():
     rows = []
-    for r in public_results().values():
-        count = lambda v: str(sum(c["verdict"] == v for c in r["changes"]))
+    for r in PUBLIC_RESULTS.values():
         t = r["total"]
-        rows.append([r["name"], str(len(r["changes"]) + len(r["could_not_run"])), count(HELD), count(NOT_HELD), count(UNCLEAR), str(r["failed_runs"]),
-                     f"{t['claimed']:.4f} {r['unit']}", f"{t['gain']:.4f} ({t['low']:.4f} to {t['high']:.4f})", f"{100 * t['gain'] / t['claimed']:.0f}%"])
-    return table(["Loop", "kept changes", HELD, NOT_HELD, UNCLEAR, "failed runs", "claimed gain", "gain on new seeds (95%)", "share"], rows)
+        rows.append([r["name"], str(len(r["changes"]) + len(r["could_not_run"]))] + [str(count(r["changes"], v)) for v in (HELD, NOT_HELD, UNCLEAR)] +
+                    [str(r["failed_runs"]), f"{t['claimed']:.3f} {r['unit']}", f"{t['gain']:.3f} ({t['low']:.3f} to {t['high']:.3f})", f"{100 * t['gain'] / t['claimed']:.0f}%"])
+    return table(["Loop", "kept changes", HELD, NOT_HELD, UNCLEAR, "failed runs", "gain claimed by the loop", "gain on 10 new seeds (95%)", "share of the claim"], rows)
 
 
 def public_changes():
     rows = []
-    for r in public_results().values():
+    for r in PUBLIC_RESULTS.values():
         for c in r["changes"]:
-            rows.append([f"{r['name']}: {c['note']}", f"{c['claimed']:+.4f}", f"{c['gain']:+.4f} ({c['low']:+.4f} to {c['high']:+.4f})",
-                         f"{sum(g > 0 for g in c['gains'])} of {len(c['gains'])}", c["verdict"]])
-    return table(["Kept change", "claimed gain", "gain on new seeds (95%)", "seeds better", "verdict"], rows)
+            note = "wider conv layers" if c["note"] == "conv_channels" else c["note"].replace(" REVISIT", "")
+            rows.append([f"{r['name']}: {note}", f"{c['claimed']:+.4f}", f"{c['step']:.1f}", f"{c['gain']:+.4f} ({c['low']:+.4f} to {c['high']:+.4f})",
+                         f"{c['seeds_better']} of {len(c['gains'])}", c["verdict"]])
+    return table(["Kept change", "claimed gain", "claim in SDs of the seed noise", "gain on 10 new seeds (95%)", "seeds better", "verdict"], rows)
+
+
+def public_values():
+    changes = [c for r in PUBLIC_RESULTS.values() for c in r["changes"]]
+    big, small = [c for c in changes if c["step"] >= 1], [c for c in changes if c["step"] < 1]
+    share = [r["total"]["gain"] / r["total"]["claimed"] for r in PUBLIC_RESULTS.values()]
+    # The first 8 runs of the cpu-lm audit were slowed down. They belong to its first two seeds, so judge it without them too.
+    cpu = PUBLIC_RESULTS["cpu-lm"]
+    later = judge([{"note": c["note"], "claimed": c["claimed"], "gains": c["gains"][2:]} for c in cpu["changes"]])
+    whole = interval([sum(g) for g in zip(*(c["gains"][2:] for c in cpu["changes"]))])
+    scores = [json.loads(line) for line in (ROOT / "audits" / "cpu-lm" / "runs.jsonl").read_text().splitlines()]
+    start = [r["score"] for r in scores if r["version"] == 0][2:]
+    out = {
+        "cpu_start": f"{np.mean(start):.2f}", "public_table": public_table(), "public_changes": public_changes(), "pub_n": str(len(changes)),
+        "pub_held": str(count(changes, HELD)), "pub_not": str(count(changes, NOT_HELD)), "pub_unclear": str(count(changes, UNCLEAR)),
+        "pub_low": f"{100 * min(share):.0f}%", "pub_high": f"{100 * max(share):.0f}%",
+        "pub_big": str(len(big)), "pub_big_held": str(count(big, HELD)), "pub_small": str(len(small)), "pub_small_held": str(count(small, HELD)),
+        "pub_runs": str(sum(len((ROOT / "audits" / f / "runs.jsonl").read_text().splitlines()) for f in PUBLIC_RESULTS)),
+        "cpu_later_held": str(count(later, HELD)), "cpu_later_gain": f"{whole[0]:.2f}", "cpu_later_low": f"{whole[1]:.2f}", "cpu_later_high": f"{whole[2]:.2f}",
+        "cpu_same": "the same" if [c["verdict"] for c in later] == [c["verdict"] for c in cpu["changes"]] else "different",
+    }
+    for folder, r in PUBLIC_RESULTS.items():  # for example {ladder_l3_5_claimed}
+        k = folder.replace("-", "_")
+        out |= {f"{k}_gain": f"{r['total']['gain']:.2f}"}
+        out |= {f"{k}_{c['change']}_{key}": f"{c[key]:+.4f}" for c in r["changes"] for key in ("claimed", "gain")}
+    return out
+
+
+PUBLIC_RESULTS = public_results()
 
 
 def audit_predictions():
@@ -194,23 +242,28 @@ def audit_predictions():
 
 
 def audit_figure():
-    """One stacked bar per task: what the audit says about the changes the loops kept."""
-    ink, colors = "#191919", {HELD: "#257de0", UNCLEAR: "#d3d8de", NOT_HELD: "#191919"}
+    """One stacked bar per task and per public loop: what the audit says about the changes the loops kept."""
+    ink, soft, colors = "#191919", "#666666", {HELD: "#257de0", UNCLEAR: "#d3d8de", NOT_HELD: "#191919"}
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": ink})
-    fig, ax = plt.subplots(figsize=(9, 2.5), facecolor="white")
-    names = [f"{t} ({o['changes']} kept changes)" for t, o in OWN.items()]
-    for y, o in enumerate(OWN.values()):
+    fig, ax = plt.subplots(figsize=(9, 4.3), facecolor="white")
+    bars = [(f"{t} ({o['changes']} kept changes)", {v: 100 * o["share"][v][0] for v in colors}, "{:.0f}%".format) for t, o in OWN.items()]
+    for r in PUBLIC_RESULTS.values():  # few changes per loop, so the labels are counts
+        n = len(r["changes"])
+        bars.append((f"{r['name']} ({n})", {v: 100 * count(r["changes"], v) / n for v in colors}, lambda w, n=n: f"{w * n / 100:.0f}"))
+    rows = [y + 0.4 + (y >= len(OWN)) * 1.1 for y in range(len(bars))]
+    for y, (_, widths, label) in zip(rows, bars):
         left = 0
-        for v, color in colors.items():
-            width = 100 * o["share"][v][0]
-            ax.barh(y, width, left=left, height=0.55, color=color, edgecolor="white", linewidth=2)
+        for v, width in widths.items():
+            ax.barh(y, width, left=left, height=0.6, color=colors[v], edgecolor="white", linewidth=2)
             if width > 4:
-                ax.text(left + width / 2, y, f"{width:.0f}%", ha="center", va="center", color=ink if v == UNCLEAR else "white")
+                ax.text(left + width / 2, y, label(width), ha="center", va="center", color=ink if v == UNCLEAR else "white")
             left += width
-            if y == 0:
-                ax.plot([], [], "s", color=color, markersize=8, label=v)
-    ax.set_yticks(range(len(names)), names)
-    ax.invert_yaxis()
+    for v, color in colors.items():
+        ax.plot([], [], "s", color=color, markersize=8, label=v)
+    for y, title in ((rows[0], "Our own scripted loops, share of kept changes"), (rows[len(OWN)], "Loops published by others, number of kept changes")):
+        ax.text(0, y - 0.45, title, color=soft, va="bottom")
+    ax.set_yticks(rows, [name for name, _, _ in bars])
+    ax.set_ylim(rows[-1] + 0.5, rows[0] - 1)
     ax.set_xlim(0, 100)
     ax.set_xticks([])
     ax.tick_params(length=0, colors=ink)
@@ -278,6 +331,7 @@ def values():
         "worst_held": f"{100 * max(r['loops_wrong_held'] for r in VERDICTS):.1f}%",
         "worst_not": f"{100 * max(r['loops_wrong_not_held'] for r in VERDICTS):.1f}%",
     }
+    out |= public_values()
     for t, o in OWN.items():
         out |= {f"{t}_held": f"{100 * o['share'][HELD][0]:.0f}%", f"{t}_ratio": f"{100 * o['ratio'][0]:.0f}%", f"{t}_changes": str(o["changes"]),
                 f"{t}_step": f"{o['median_step_in_sd']:.1f}"}
