@@ -1,11 +1,12 @@
 import json
 import subprocess
 import sys
+import tomllib
 
 import numpy as np
 import pytest
 
-from noopgate.audit import HELD, NOT_HELD, UNCLEAR, Audit, AuditError, describe, holm, interval, judge, paired_p
+from noopgate.audit import HELD, NOT_HELD, UNCLEAR, Audit, AuditError, describe, draft, holm, interval, judge, paired_p
 
 SCRIPT = """import random
 random.seed(42)
@@ -113,3 +114,20 @@ def test_holm_by_hand():
 def test_no_spread_and_no_claim():
     out = judge([{"gains": [0.0] * 8, "claimed": 0.1}, {"gains": [0.2] * 8, "claimed": 0.1}, {"gains": [0.0] * 8, "claimed": 0.0}])
     assert [c["verdict"] for c in out] == [NOT_HELD, HELD, UNCLEAR]
+
+
+def test_draft_from_a_log(loop):
+    repo = loop.parent / "repo"
+    commits = git(repo, "rev-list", "--reverse", "HEAD").split()
+    rows = [(commits[0], 0.5, "keep", 'the "start"'), (commits[1], 0.6, "discard", "worse"), (commits[2], 0.65, "keep", "wider"),
+            ("0" * 40, 0.7, "keep", "lost commit")]
+    log = "commit\tval\tstatus\tdescription\n" + "".join(f"{c}\t{s}\t{k}\t{d}\n" for c, s, k, d in rows)
+    (repo / "results.tsv").write_text(log)
+    text, found, missing = draft(repo, "results.tsv", "val")
+    settings = tomllib.loads(text)
+    assert found == 2 and missing == ["0" * 40]
+    assert [v["commit"] for v in settings["version"]] == [commits[0], commits[2]]
+    assert [v["score"] for v in settings["version"]] == [0.5, 0.65]
+    assert settings["seed_edits"] == [["train.py", "SEED = \\d+", "SEED = {seed}"]]
+    with pytest.raises(AuditError, match="needs the columns"):
+        draft(repo, "results.tsv", "accuracy")

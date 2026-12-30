@@ -96,3 +96,9 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
 2. After the digits and table loops: all loops of a task share the start version and the 10 audit seeds, so their
    measured gains are not independent. The planned intervals for the ratio (outcome 2) ignore this and are too
    narrow. The report therefore leads with the 100 further seeds where they exist.
+3. The 298 repositories that could not be fetched were fetched later, more slowly. The complete screen finds 26
+   repositories with at least 4 kept rows that name an existing commit, 8 more than before:
+   lfiaschi/bayesian-autoresearcher is eligible but has no audit file yet; davisliang/autogolf-mlx needs Apple
+   hardware; r33drichards/laya-vision and priyanlc/autoresearch-sft-grpo train on data-center GPUs;
+   NatLabRockies/teta-autoresearch-powertrain and xinzhuwang-wxz/Purr-Sight do not ship their data;
+   ShahriyarR/code-as-agent-harness-protocol and SumukhaK/sarvam-hourly do not train a model.
