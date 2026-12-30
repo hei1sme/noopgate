@@ -163,3 +163,10 @@ def test_lower_is_better(folder):
     last = Log(folder / ".noopgate/log.jsonl").read()[-1]
     assert last["gain"] < 0  # reported in the metric's own direction
     assert run(folder, "confirm") == 0
+
+
+def test_log_accepts_number_keys(tmp_path):
+    # 5 sorts before 10 as a number but after it as text, which once broke the hash chain.
+    log = Log(tmp_path / "log.jsonl")
+    log.add("noise", report={5: 0.1, 10: 0.2})
+    assert log.read()[0]["report"] == {"5": 0.1, "10": 0.2}

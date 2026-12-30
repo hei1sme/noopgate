@@ -40,6 +40,7 @@ class Log:
         entries = self.read()
         time = datetime.now(timezone.utc).isoformat(timespec="seconds")
         entry = {"n": len(entries) + 1, "time": time, "event": event, **data, "previous": self._last}
+        entry = json.loads(json.dumps(entry))  # hash exactly what a reader will get back (keys become text)
         with open(self.path, "a") as f:
             f.write(json.dumps({**entry, "hash": _digest(entry)}, sort_keys=True) + "\n")
             f.flush()
