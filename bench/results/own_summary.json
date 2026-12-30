@@ -1,0 +1,124 @@
+{
+ "digits": {
+  "loops": 20,
+  "changes": 107,
+  "verdicts": {
+   "held up": 29,
+   "did not hold up": 3,
+   "not enough evidence": 75
+  },
+  "share": {
+   "held up": [
+    0.27102803738317754,
+    0.2072072072072072,
+    0.3465346534653465
+   ],
+   "did not hold up": [
+    0.028037383177570093,
+    0.0,
+    0.05825242718446602
+   ],
+   "not enough evidence": [
+    0.7009345794392523,
+    0.6176470588235294,
+    0.7711864406779662
+   ]
+  },
+  "claimed": 0.04874999999999999,
+  "measured": 0.03988749999999987,
+  "ratio": [
+   0.8182051282051256,
+   0.672455407969637,
+   0.9811300309597496
+  ],
+  "start_sd": 0.03441575866437416,
+  "planted": {
+   "held up": 0,
+   "did not hold up": 0,
+   "not enough evidence": 18
+  },
+  "loops_with_planted_held_up": 0,
+  "seen_worse_or_equal": 21,
+  "same_code_checks": 127,
+  "same_code_small_p": 2,
+  "truth": 0.030699999999999922,
+  "what_they_really_do": {
+   "held up": {
+    "helps": 29,
+    "harms": 0,
+    "too small to tell": 0
+   },
+   "did not hold up": {
+    "helps": 0,
+    "harms": 3,
+    "too small to tell": 0
+   },
+   "not enough evidence": {
+    "helps": 43,
+    "harms": 7,
+    "too small to tell": 25
+   }
+  }
+ },
+ "table": {
+  "loops": 20,
+  "changes": 114,
+  "verdicts": {
+   "held up": 36,
+   "did not hold up": 10,
+   "not enough evidence": 68
+  },
+  "share": {
+   "held up": [
+    0.3157894736842105,
+    0.23075396825396827,
+    0.42002631578947375
+   ],
+   "did not hold up": [
+    0.08771929824561403,
+    0.04097527655604425,
+    0.15306122448979592
+   ],
+   "not enough evidence": [
+    0.5964912280701754,
+    0.46078431372549017,
+    0.7089552238805971
+   ]
+  },
+  "claimed": 0.06421384297778465,
+  "measured": 0.04357646780519761,
+  "ratio": [
+   0.6786148559941083,
+   0.5551299960474739,
+   0.8364973844629285
+  ],
+  "start_sd": 0.02438276224841606,
+  "planted": {
+   "held up": 1,
+   "did not hold up": 0,
+   "not enough evidence": 17
+  },
+  "loops_with_planted_held_up": 1,
+  "seen_worse_or_equal": 28,
+  "same_code_checks": 134,
+  "same_code_small_p": 8,
+  "truth": 0.0337354671827899,
+  "what_they_really_do": {
+   "held up": {
+    "helps": 35,
+    "harms": 0,
+    "too small to tell": 1
+   },
+   "did not hold up": {
+    "helps": 0,
+    "harms": 7,
+    "too small to tell": 3
+   },
+   "not enough evidence": {
+    "helps": 21,
+    "harms": 5,
+    "too small to tell": 42
+   }
+  }
+ }
+}
