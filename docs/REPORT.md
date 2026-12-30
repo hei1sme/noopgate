@@ -280,8 +280,8 @@ All held. Most of them follow from the design of the tests, so this is a check o
   The 100 seeds are the better number.
 - **The first public screen looked empty.** We cloned too fast, GitHub refused, and the script counted refusals as
   "no log". It was rerun slowly, and failures are now counted as failures.
-- **The public audits have not been run.** They execute other people's code, and nobody has
-  approved that step yet. The sandbox was only tried with a test file of our own.
+- **The public audits have not been run.** Their code was read at every audited version and only
+  trains models. The sandbox has only been tried with a test file of our own, `audits/check_sandbox.py`.
 
 ## Limits
 

@@ -104,3 +104,8 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
    ShahriyarR/code-as-agent-harness-protocol and SumukhaK/sarvam-hourly do not train a model.
 4. After all loops: the median claimed step in SDs of the seed noise was added to the analysis, to explain why the
    text task differs. It was not planned. Prediction 1 failed for the text task and is reported as failed.
+5. Before any public loop ran: the code of the four repositories was read at every audited version. It only trains
+   models; nothing in it contacts other servers except to download the data sets. The two MNIST rotation edits set
+   an attribute that the nested subset never reads, which agrees with what their author wrote. `sandbox.sh` now also
+   limits memory, time and tasks, copies the version into memory, and hides the GPU unless a loop needs it.
+   `check_sandbox.py` tries to break out of it. The seeds, tests and versions are unchanged.
