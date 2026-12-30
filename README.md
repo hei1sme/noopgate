@@ -1,3 +1,5 @@
+![noopgate: 22 of 29 changes kept by public loops held up](docs/cover.png)
+
 # noopgate
 
 **Your research agent says it found ten improvements. How many are real?**

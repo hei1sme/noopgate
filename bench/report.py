@@ -243,9 +243,9 @@ def audit_predictions():
 
 def audit_figure():
     """One stacked bar per task and per public loop: what the audit says about the changes the loops kept."""
-    ink, soft, colors = "#191919", "#666666", {HELD: "#257de0", UNCLEAR: "#d3d8de", NOT_HELD: "#191919"}
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": ink})
-    fig, ax = plt.subplots(figsize=(9, 4.3), facecolor="white")
+    ink, soft, colors = "#152344", "#4A5A78", {HELD: "#214CE8", UNCLEAR: "#A8C2EB", NOT_HELD: "#152344"}
+    plt.rcParams.update({"font.family": ["Manrope", "DejaVu Sans"], "axes.facecolor": "#EDF1F5", "font.size": 9, "text.color": ink})
+    fig, ax = plt.subplots(figsize=(9, 4.3), facecolor="#EDF1F5")
     bars = [(f"{t} ({o['changes']} kept changes)", {v: 100 * o["share"][v][0] for v in colors}, "{:.0f}%".format) for t, o in OWN.items()]
     for r in PUBLIC_RESULTS.values():  # few changes per loop, so the labels are counts
         n = len(r["changes"])
@@ -254,7 +254,7 @@ def audit_figure():
     for y, (_, widths, label) in zip(rows, bars):
         left = 0
         for v, width in widths.items():
-            ax.barh(y, width, left=left, height=0.6, color=colors[v], edgecolor="white", linewidth=2)
+            ax.barh(y, width, left=left, height=0.6, color=colors[v], edgecolor="#EDF1F5", linewidth=2)
             if width > 4:
                 ax.text(left + width / 2, y, label(width), ha="center", va="center", color=ink if v == UNCLEAR else "white")
             left += width
@@ -275,15 +275,15 @@ def audit_figure():
 
 def figure():
     """Three panels, one row per rule: false keeps, missed improvements, runs."""
-    ink, soft, blue = "#191919", "#666666", "#257de0"
+    ink, soft, blue = "#152344", "#4A5A78", "#214CE8"
     kind = "trained"
     panels = [
         ("False keeps\nin 50 no-effect edits", [cell(kind, "noop loop", r, "noop_kept")["mean"] for r in RULES], "{:.2f}"),
         ("Real improvements missed\n(of 3, mixed loop)", [3 - cell(kind, "mixed loop", r, "good_kept")["mean"] for r in RULES], "{:.2f}"),
         ("Training runs\nfor 50 edits", [cell(kind, "noop loop", r, "runs")["mean"] for r in RULES], "{:.0f}"),
     ]
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": ink})
-    fig, axes = plt.subplots(1, 3, figsize=(9, 3.1), sharey=True, facecolor="white")
+    plt.rcParams.update({"font.family": ["Manrope", "DejaVu Sans"], "axes.facecolor": "#EDF1F5", "font.size": 9, "text.color": ink})
+    fig, axes = plt.subplots(1, 3, figsize=(9, 3.1), sharey=True, facecolor="#EDF1F5")
     for ax, (title, values, form) in zip(axes, panels):
         ax.barh(range(len(RULES)), values, height=0.5, color=blue)
         for y, v in enumerate(values):
@@ -294,7 +294,7 @@ def figure():
         ax.set_yticks(range(len(RULES)), RULES)
         ax.tick_params(length=0, colors=ink)
         ax.spines[["top", "right", "bottom"]].set_visible(False)
-        ax.spines["left"].set_color("#cccccc")
+        ax.spines["left"].set_color("#A8C2EB")
     axes[0].invert_yaxis()
     fig.text(0.01, 0.01, "Averages over 2,000 loops, scores from real training runs of a small network on digits.", color=soft, fontsize=8)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
