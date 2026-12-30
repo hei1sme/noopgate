@@ -102,3 +102,5 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
    hardware; r33drichards/laya-vision and priyanlc/autoresearch-sft-grpo train on data-center GPUs;
    NatLabRockies/teta-autoresearch-powertrain and xinzhuwang-wxz/Purr-Sight do not ship their data;
    ShahriyarR/code-as-agent-harness-protocol and SumukhaK/sarvam-hourly do not train a model.
+4. After all loops: the median claimed step in SDs of the seed noise was added to the analysis, to explain why the
+   text task differs. It was not planned. Prediction 1 failed for the text task and is reported as failed.

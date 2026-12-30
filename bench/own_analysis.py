@@ -47,11 +47,13 @@ def summary(task):
     planted = [c for c in changes if c["note"].startswith("no effect")]
     count = lambda cs: {v: sum(c["verdict"] == v for c in cs) for v in VERDICTS}
     same = [paired_p(np.subtract(v["audit"][5:], v["audit"][:5])) for l in loops for v in l["kept"]]
-    base = [x for l in loops for x in l["kept"][0]["audit"][:10]][:10]
+    start = loops[0]["kept"][0]  # every loop of a task starts from the same version and is audited on the same seeds
+    sd = float(np.std(start["audit"] + start["truth"], ddof=1))
     out = {"loops": len(loops), "changes": len(changes), "verdicts": count(changes),
            "share": {v: [share(v)(data), *spread(rng, data, share(v))] for v in VERDICTS},
            "claimed": float(np.mean([d["claimed"] for d in data])), "measured": float(np.mean([d["measured"] for d in data])),
-           "ratio": [ratio(data), *spread(rng, data, ratio)], "start_sd": float(np.std(base, ddof=1)),
+           "ratio": [ratio(data), *spread(rng, data, ratio)], "start_sd": sd,
+           "median_step_in_sd": float(np.median([c["claimed"] for c in changes])) / sd,  # not in the plan, added to explain the results
            "planted": count(planted), "loops_with_planted_held_up": sum(any(c["verdict"] == HELD and c["note"].startswith("no effect") for c in d["changes"]) for d in data),
            "seen_worse_or_equal": sum(c["gain"] <= 0 for c in changes),
            "same_code_checks": len(same), "same_code_small_p": sum(p <= 0.05 for p in same)}

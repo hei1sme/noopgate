@@ -31,7 +31,8 @@
    0.672455407969637,
    0.9811300309597496
   ],
-  "start_sd": 0.03441575866437416,
+  "start_sd": 0.01789135558504606,
+  "median_step_in_sd": 0.2794645702631443,
   "planted": {
    "held up": 0,
    "did not hold up": 0,
@@ -92,7 +93,8 @@
    0.5551299960474739,
    0.8364973844629285
   ],
-  "start_sd": 0.02438276224841606,
+  "start_sd": 0.022909574238017028,
+  "median_step_in_sd": 0.34379734986509203,
   "planted": {
    "held up": 1,
    "did not hold up": 0,
@@ -120,5 +122,49 @@
     "too small to tell": 42
    }
   }
+ },
+ "text": {
+  "loops": 8,
+  "changes": 66,
+  "verdicts": {
+   "held up": 50,
+   "did not hold up": 4,
+   "not enough evidence": 12
+  },
+  "share": {
+   "held up": [
+    0.7575757575757576,
+    0.6417910447761194,
+    0.8636363636363636
+   ],
+   "did not hold up": [
+    0.06060606060606061,
+    0.014492753623188406,
+    0.12307692307692308
+   ],
+   "not enough evidence": [
+    0.18181818181818182,
+    0.07692307692307693,
+    0.31343283582089554
+   ]
+  },
+  "claimed": 0.31953197717666626,
+  "measured": 0.3065093278884886,
+  "ratio": [
+   0.9592446133146244,
+   0.9254541729258196,
+   0.9910505821949819
+  ],
+  "start_sd": 0.008848075611046788,
+  "median_step_in_sd": 4.018785927099723,
+  "planted": {
+   "held up": 0,
+   "did not hold up": 1,
+   "not enough evidence": 7
+  },
+  "loops_with_planted_held_up": 0,
+  "seen_worse_or_equal": 9,
+  "same_code_checks": 74,
+  "same_code_small_p": 0
  }
 }
