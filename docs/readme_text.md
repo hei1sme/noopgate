@@ -31,7 +31,7 @@ limits: **[technical report](docs/REPORT.md)**.
 Python 3.11 or later. Tested on Linux with Python 3.12.
 
 ```bash
-git clone <this repository> noopgate && cd noopgate
+git clone https://github.com/hei1sme/noopgate.git && cd noopgate
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[example]"
 python examples/finished_loop/run.py    # make a small finished loop, then audit it; a minute or two on a CPU
