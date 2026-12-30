@@ -5,6 +5,7 @@ command = """../sandbox.sh {src} /src sh -c 'mkdir -p $HOME/.cache && ln -s /dat
 metric = "val_bpb"
 direction = "min"
 seeds = 10
+workers = 4
 seed_edits = [["train.py", 'manual_seed\(42\)', "manual_seed({seed})"], ["prepare.py", 'seed=1337', "seed={seed}"]]
 timeout = 14400
 

@@ -109,3 +109,6 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
    an attribute that the nested subset never reads, which agrees with what their author wrote. `sandbox.sh` now also
    limits memory, time and tasks, copies the version into memory, and hides the GPU unless a loop needs it.
    `check_sandbox.py` tries to break out of it. The seeds, tests and versions are unchanged.
+6. Before the public audits: each loop's first and last version ran once on a spare seed (900000) to see that they work.
+   The two CPU loops then run four at a time, to save hours. Both train for a fixed number of seconds, so sharing the
+   processor can change how many steps fit in. This hits neighbouring versions alike, because they run side by side.

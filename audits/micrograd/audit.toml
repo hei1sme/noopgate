@@ -5,6 +5,7 @@ command = "../sandbox.sh {src} /src sh -c 'python prepare.py && python train.py'
 metric = "val_loss"
 direction = "min"
 seeds = 10
+workers = 4
 original_seed = 0
 seed_edits = [["train.py", 'random\.seed\(0\)', "random.seed({seed})"]]
 timeout = 3600

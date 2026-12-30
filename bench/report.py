@@ -143,6 +143,39 @@ def known_table():
     return table(["Audit seeds and true effect", "kept changes", HELD, NOT_HELD, UNCLEAR], rows)
 
 
+PUBLIC = [("ladder-l2", "autoresearch-ladder, level 2", "test accuracy"), ("ladder-l3", "autoresearch-ladder, level 3", "test accuracy"),
+          ("cpu-lm", "autoresearch-cpu", "bits per byte"), ("micrograd", "autoresearch-and-micrograd", "hinge loss"),
+          ("mnist", "mnist-autoresearch", "error rate")]
+
+
+def public_results():
+    out = {}
+    for folder, name, unit in PUBLIC:
+        path = ROOT / "audits" / folder / "audit.json"
+        if path.exists():
+            out[folder] = json.loads(path.read_text()) | {"name": name, "unit": unit}
+    return out
+
+
+def public_table():
+    rows = []
+    for r in public_results().values():
+        count = lambda v: str(sum(c["verdict"] == v for c in r["changes"]))
+        t = r["total"]
+        rows.append([r["name"], str(len(r["changes"]) + len(r["could_not_run"])), count(HELD), count(NOT_HELD), count(UNCLEAR), str(r["failed_runs"]),
+                     f"{t['claimed']:.4f} {r['unit']}", f"{t['gain']:.4f} ({t['low']:.4f} to {t['high']:.4f})", f"{100 * t['gain'] / t['claimed']:.0f}%"])
+    return table(["Loop", "kept changes", HELD, NOT_HELD, UNCLEAR, "failed runs", "claimed gain", "gain on new seeds (95%)", "share"], rows)
+
+
+def public_changes():
+    rows = []
+    for r in public_results().values():
+        for c in r["changes"]:
+            rows.append([f"{r['name']}: {c['note']}", f"{c['claimed']:+.4f}", f"{c['gain']:+.4f} ({c['low']:+.4f} to {c['high']:+.4f})",
+                         f"{sum(g > 0 for g in c['gains'])} of {len(c['gains'])}", c["verdict"]])
+    return table(["Kept change", "claimed gain", "gain on new seeds (95%)", "seeds better", "verdict"], rows)
+
+
 def audit_predictions():
     text = lambda f: " / ".join(f(o) for o in OWN.values())
     planted = sum(o["loops_with_planted_held_up"] for o in OWN.values())
