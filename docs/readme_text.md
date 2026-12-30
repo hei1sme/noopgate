@@ -159,4 +159,5 @@ This README is generated from `docs/readme_text.md`.
 MIT. The digits come from the UCI "Optical Recognition of Handwritten Digits" data
 ([CC BY 4.0](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)), loaded through
 scikit-learn and not stored here. The table task uses scikit-learn's bundled diabetes data, the text task the "tiny
-Shakespeare" file of [char-rnn](https://github.com/karpathy/char-rnn), downloaded when needed. Built with the help of Claude Code.
+Shakespeare" file of [char-rnn](https://github.com/karpathy/char-rnn), downloaded when needed. Built by
+[Le Nguyen Gia Hung](https://heiisme.me) with the help of Claude Code.
