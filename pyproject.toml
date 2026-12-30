@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noopgate"
+version = "0.1.0"
+description = "Stop research loops from keeping changes that only look better because of run-to-run noise."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Le Nguyen Gia Hung" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+example = ["scikit-learn>=1.4"]
+bench = ["scikit-learn>=1.4", "matplotlib>=3.8"]
+test = ["pytest>=8", "scikit-learn>=1.4"]
+
+[project.scripts]
+noopgate = "noopgate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noopgate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+files = ["train.py"]                       # what the agent may change
+command = "python {src}/train.py --seed {seed}"
+metric = "val_acc"
+direction = "max"
+
+sealed_command = "python {src}/train.py --seed {seed} --split test"
+sealed_metric = "test_acc"
+
+looks = [5, 10]                            # runs of each version: 5 first, 10 if promising
+alpha = 0.05
+alpha_for = "decision"                     # or "loop": far fewer false keeps, more missed gains
+max_decisions = 50
