@@ -112,3 +112,5 @@ the first version. Third-party code runs through `audits/sandbox.sh`. **This par
 6. Before the public audits: each loop's first and last version ran once on a spare seed (900000) to see that they work.
    The two CPU loops then run four at a time, to save hours. Both train for a fixed number of seconds, so sharing the
    processor can change how many steps fit in. This hits neighbouring versions alike, because they run side by side.
+7. Before the ladder and MNIST audits: the time limit per run is 30 minutes instead of 15, because the largest level 3
+   version needs more than 5 minutes on this laptop GPU (about 1.5 minutes on the author's A40). No run is cut short.
