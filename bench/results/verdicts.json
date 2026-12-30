@@ -1,0 +1,302 @@
+[
+ {
+  "shared": 0.0,
+  "seeds": 5,
+  "gain": 0.0,
+  "held up": 0.00465,
+  "did not hold up": 0.02095,
+  "not enough evidence": 0.9744,
+  "loops_wrong_held": 0.046,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 5,
+  "gain": 0.25,
+  "held up": 0.01045,
+  "did not hold up": 0.01105,
+  "not enough evidence": 0.9785,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 5,
+  "gain": 0.5,
+  "held up": 0.0197,
+  "did not hold up": 0.0042,
+  "not enough evidence": 0.9761,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.041
+ },
+ {
+  "shared": 0.0,
+  "seeds": 5,
+  "gain": 1.0,
+  "held up": 0.064,
+  "did not hold up": 0.00085,
+  "not enough evidence": 0.93515,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0085
+ },
+ {
+  "shared": 0.0,
+  "seeds": 5,
+  "gain": 2.0,
+  "held up": 0.36655,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.63345,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 10,
+  "gain": 0.0,
+  "held up": 0.00465,
+  "did not hold up": 0.04935,
+  "not enough evidence": 0.946,
+  "loops_wrong_held": 0.046,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 10,
+  "gain": 0.25,
+  "held up": 0.018,
+  "did not hold up": 0.01895,
+  "not enough evidence": 0.96305,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 10,
+  "gain": 0.5,
+  "held up": 0.05025,
+  "did not hold up": 0.00435,
+  "not enough evidence": 0.9454,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0435
+ },
+ {
+  "shared": 0.0,
+  "seeds": 10,
+  "gain": 1.0,
+  "held up": 0.2704,
+  "did not hold up": 0.0004,
+  "not enough evidence": 0.7292,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.004
+ },
+ {
+  "shared": 0.0,
+  "seeds": 10,
+  "gain": 2.0,
+  "held up": 0.98995,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.01005,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 20,
+  "gain": 0.0,
+  "held up": 0.0056,
+  "did not hold up": 0.13885,
+  "not enough evidence": 0.85555,
+  "loops_wrong_held": 0.0545,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 20,
+  "gain": 0.25,
+  "held up": 0.0347,
+  "did not hold up": 0.03625,
+  "not enough evidence": 0.92905,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 20,
+  "gain": 0.5,
+  "held up": 0.13535,
+  "did not hold up": 0.0049,
+  "not enough evidence": 0.85975,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0485
+ },
+ {
+  "shared": 0.0,
+  "seeds": 20,
+  "gain": 1.0,
+  "held up": 0.8224,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.1776,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.0,
+  "seeds": 20,
+  "gain": 2.0,
+  "held up": 1.0,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.0,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 5,
+  "gain": 0.0,
+  "held up": 0.00425,
+  "did not hold up": 0.0823,
+  "not enough evidence": 0.91345,
+  "loops_wrong_held": 0.042,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 5,
+  "gain": 0.25,
+  "held up": 0.0227,
+  "did not hold up": 0.02315,
+  "not enough evidence": 0.95415,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 5,
+  "gain": 0.5,
+  "held up": 0.08015,
+  "did not hold up": 0.00385,
+  "not enough evidence": 0.916,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.038
+ },
+ {
+  "shared": 0.8,
+  "seeds": 5,
+  "gain": 1.0,
+  "held up": 0.4972,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.5028,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 5,
+  "gain": 2.0,
+  "held up": 0.99995,
+  "did not hold up": 0.0,
+  "not enough evidence": 5e-05,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 10,
+  "gain": 0.0,
+  "held up": 0.005,
+  "did not hold up": 0.3731,
+  "not enough evidence": 0.6219,
+  "loops_wrong_held": 0.0495,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 10,
+  "gain": 0.25,
+  "held up": 0.0658,
+  "did not hold up": 0.06455,
+  "not enough evidence": 0.86965,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 10,
+  "gain": 0.5,
+  "held up": 0.36555,
+  "did not hold up": 0.0049,
+  "not enough evidence": 0.62955,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.047
+ },
+ {
+  "shared": 0.8,
+  "seeds": 10,
+  "gain": 1.0,
+  "held up": 0.998,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.002,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 10,
+  "gain": 2.0,
+  "held up": 1.0,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.0,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 20,
+  "gain": 0.0,
+  "held up": 0.0051,
+  "did not hold up": 0.93215,
+  "not enough evidence": 0.06275,
+  "loops_wrong_held": 0.0505,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 20,
+  "gain": 0.25,
+  "held up": 0.18385,
+  "did not hold up": 0.18535,
+  "not enough evidence": 0.6308,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 20,
+  "gain": 0.5,
+  "held up": 0.9269,
+  "did not hold up": 0.00485,
+  "not enough evidence": 0.06825,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.048
+ },
+ {
+  "shared": 0.8,
+  "seeds": 20,
+  "gain": 1.0,
+  "held up": 1.0,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.0,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ },
+ {
+  "shared": 0.8,
+  "seeds": 20,
+  "gain": 2.0,
+  "held up": 1.0,
+  "did not hold up": 0.0,
+  "not enough evidence": 0.0,
+  "loops_wrong_held": 0.0,
+  "loops_wrong_not_held": 0.0
+ }
+]
