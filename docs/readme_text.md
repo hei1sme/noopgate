@@ -2,6 +2,10 @@
 
 # noopgate
 
+[![Tests](https://github.com/hei1sme/noopgate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hei1sme/noopgate/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-214CE8)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-214CE8)](LICENSE)
+
 **Your research agent says it found ten improvements. How many are real?**
 
 An agent edits training code, trains once, sees a higher score and keeps the edit. But the same code with another
